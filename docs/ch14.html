@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14장 실습. AI와 함께 쓰는 Git: 맡긴 일을 확인하고 커밋하기</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 14장을 따라 하는 명령과 파일"><meta property="og:title" content="14장 실습. AI와 함께 쓰는 Git: 맡긴 일을 확인하고 커밋하기"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 14장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">확인할 자리를 먼저 만들기</a><a href="#s2">확인하기 쉽게 부탁하기</a><a href="#s3">맡긴 뒤 차례로 확인하기</a><a href="#s4">부탁하지 않은 변경 되돌리기</a><a href="#s5">일마다 나눠 커밋하기</a><a href="#s6">커밋 메시지와 PR 설명 맡기기</a><a href="#s7">마지막으로 읽고 올리기</a><a href="#s8">더 알아보기: AI에게 폴더를 따로 주기</a><a href="#s9">자주 막히는 곳</a><a href="#s10">연습 문제</a></nav><article><h1>14장. AI와 함께 쓰는 Git: 맡긴 일을 확인하고 커밋하기</h1><p class="meta">60~80분 · 13장 다음 · 예제 묶음, Python(선택)</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>고칠 범위를 분명히 정해 AI에게 부탁하기</li><li>부탁하지 않은 변경을 찾아 되돌리기</li><li>AI가 쓴 PR 설명을 사실과 맞춰 보기</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><div class="id"><label for="gid">내 GitHub 사용자 이름</label><input id="gid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: seoyun-map"><small>적어 두면 명령과 파일 내용의 <code>YOUR-ID</code>가 내 이름으로 바뀌어요. 계정이 아직 없으면 비워 두세요.</small></div><section id="s1"><h2>확인할 자리를 먼저 만들기</h2><p><code>lunch-map</code> 폴더에서 커밋하지 않은 변경이 없는지 보고 새 브랜치를 만들어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span><span class="l">git switch -c ai-add-places</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+
+nothing to commit, working tree clean
+$ git switch -c ai-add-places
+Switched to a new branch &#x27;ai-add-places&#x27;</pre></details><p><code>nothing to commit</code>이 보여야 해요. 고치던 파일이 나오면 먼저 커밋하거나 되돌리세요. 이제 커밋해 둔 파일은 결과가 엉망이어도 이 자리로 돌아올 수 있어요. 다만 <code>.env</code>처럼 Git이 기록하지 않는 파일은 AI가 고치거나 지우면 되돌릴 수 없어요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>확인하기 쉽게 부탁하기</h2><p>서윤이 맡긴 요청이에요.</p><div class="b f"><div><span>AI에게 부탁할 내용</span><button type="button">복사</button></div><pre>점심 지도 저장소에서 두 가지를 해 주세요.
+
+1. places.md 표 맨 아래에 가게 세 곳을 더해 주세요.
+   아래 값은 우리 팀이 직접 확인했어요.
+   - 둥근문만두: 고기만두 7,000원, 5분, 02-0000-0009, 화요일 휴무
+   - 하늘우산카레: 채소카레 9,000원, 8분, 02-0000-0010, 일요일 휴무
+   - 작은마당비빔밥: 나물비빔밥 8,500원, 7분, 02-0000-0011, 월요일 휴무
+   지도 링크는 https://example.com/9 부터 차례로 넣어 주세요.
+2. index.html의 소개 문장 한 줄을 다듬어 주세요.
+   걸어서 얼마나 걸리는지 처음 온 사람도 알 수 있게요.
+
+커밋은 하지 마세요. 끝나면 고친 파일과 이유를 알려 주세요.
+</pre></div><p>그래도 요청 밖의 파일이 바뀔 수 있어요. "다른 곳은 건드리지 마세요"라고 적어도 마찬가지라서, 맡긴 뒤에 따로 확인해야 해요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>맡긴 뒤 차례로 확인하기</h2><h3>결과를 받아요</h3><p>AI가 고치는 단계 대신 예제 묶음의 파일을 덮어써요. <code>cp -R</code>은 폴더 안의 것을 통째로 복사하는 명령이에요. 끝의 점까지 옮겨 치세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cp -R ../Downloads/git-collab-examples/ai-edit/. .</span></pre></div><p>아무 말 없이 끝나면 복사된 거예요. 그런데 예제 파일에는 내 사용자 이름 대신 <code>YOUR-ID</code>가 들어 있어서, 9장에서 바꿔 둔 줄이 되돌아갔어요. VS Code에서 <code>index.html</code>을 열어 <code>YOUR-ID</code>를 자기 GitHub 사용자 이름으로 바꾸고 저장하세요.</p><p>묶음이 없다면 VS Code에서 세 파일을 직접 고쳐도 돼요. 뒤의 '파일마다 읽어요'에 나오는 비교 세 개를 먼저 펴고, <code>-</code> 줄을 지우고 <code>+</code> 줄을 넣으면 같은 상태가 돼요. 맨 앞의 <code>-</code>와 <code>+</code>는 빼고 옮겨요.</p><h3>몇 개가 바뀌었는지부터 봐요</h3><p>내용을 읽기 전에 파일 목록을 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span><span class="l">git diff --stat</span></pre></div><details><summary>실행 결과 비교하기</summary><pre> index.html | 3 +--
+ places.md  | 5 ++++-
+ style.css  | 2 +-
+ 3 files changed, 6 insertions(+), 4 deletions(-)</pre></details><p>줄 수가 책보다 많다면 다음에 볼 비교에서 <code>\ No newline at end of file</code>을 찾아보세요. 이 문구와 함께 나온 줄의 글자가 서로 같으면 파일 끝의 줄바꿈만 다른 거예요. 그대로 넘어가도 돼요.</p><p><code>Untracked files</code> 아래에 모르는 이름이 있는지 보세요. <code>Changes to be committed</code> 아래에 파일이 있으면 도구가 이미 <code>git add</code>까지 한 거예요. 그때는 <code>git restore --staged .</code>으로 담긴 것을 먼저 꺼내세요.</p><h3>자동 검사를 돌려요</h3><p>Python이 있으면 13장의 검사를 돌려요. 없으면 결과만 읽고 넘어가세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">python3 check_places.py</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>문제없어요. 가게 11곳을 확인했어요.</pre></details><h3>파일마다 읽어요</h3><p>의심스러운 <code>places.md</code>부터 열어요. 지운 줄(<code>-</code>)을 먼저 찾으면 빨라요. 더한 것은 화면에서 눈에 띄지만, 없어진 것은 비교를 보지 않으면 알기 어려워요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff places.md</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>-| [파란컵카페](https://example.com/6) | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 | 확인 중 |
++| [파란컵카페](https://example.com/6) | 샌드위치 | 7,500원 | 6분 | 02-0000-0006 | 확인 중 |
+ | [돌계단덮밥](https://example.com/7) | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 | 일요일 |
+ | [흰벽우동](https://example.com/8) | 유부우동 | 8,000원 | 6분 | 02-0000-0008 | 확인 중 |
++| [둥근문만두](https://example.com/9) | 고기만두 | 7,000원 | 5분 | 02-0000-0009 | 화요일 |
++| [하늘우산카레](https://example.com/10) | 채소카레 | 9,000원 | 8분 | 02-0000-0010 | 일요일 |
++| [작은마당비빔밥](https://example.com/11) | 나물비빔밥 | 8,500원 | 7분 | 02-0000-0011 | 월요일 |</pre></details><p>아래 세 줄은 요청에 적은 값과 하나씩 맞춰 보세요.</p><p>다음은 첫 화면이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff index.html</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>   &lt;h1&gt;점심 지도&lt;/h1&gt;
+-  &lt;p&gt;교육장에서 걸어갈 수 있는 점심 가게를 모았어요.&lt;/p&gt;
+-  &lt;p&gt;가격은 바뀔 수 있어요. 틀린 가격은 이슈로 알려 주세요.&lt;/p&gt;
++  &lt;p&gt;교육장에서 걸어서 10분 안에 가는 점심 가게를 모았어요.&lt;/p&gt;
+ </pre></details><p>마지막은 색을 정해 둔 파일이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff style.css</span></pre></div><details><summary>실행 결과 비교하기</summary><pre> h1 {
+-  color: rebeccapurple;
++  color: steelblue;
+ }</pre></details><label class="tick"><input type="checkbox" data-c="ch14" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>부탁하지 않은 변경 되돌리기</h2><h3>파일 전체가 필요 없을 때</h3><div class="warn"><p><strong>조심하세요</strong></p>
+<p><code>git restore</code>로 버린 변경은 커밋한 적이 없어서 되살릴 수 없어요. 파일 이름을 한 번 더 읽고 치세요. 나중에 쓸지 모르는 아이디어라면 버리기 전에 이슈에 적어 두세요.</p></div><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git restore style.css</span><span class="l">git status --short</span></pre></div><details><summary>실행 결과 비교하기</summary><pre> M index.html
+ M places.md</pre></details><h3>필요한 것과 섞여 있을 때</h3><p>남은 두 파일은 줄을 골라 고쳐요. VS Code에서 <code>places.md</code>를 열어 파란컵카페 가격을 <code>7,000원</code>으로 돌려놓으세요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| [파란컵카페](https://example.com/6) | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 | 확인 중 |
+</pre></div><p><code>index.html</code>에는 사라진 안내 문장을 소개 문장 아래에 다시 넣어요.</p><div class="b f"><div><span>index.html 가운데 이 부분</span><button type="button">복사</button></div><pre>  &lt;h1&gt;점심 지도&lt;/h1&gt;
+  &lt;p&gt;교육장에서 걸어서 10분 안에 가는 점심 가게를 모았어요.&lt;/p&gt;
+  &lt;p&gt;가격은 바뀔 수 있어요. 틀린 가격은 이슈로 알려 주세요.&lt;/p&gt;
+</pre></div><p>두 파일을 저장하고 다시 비교해요. 이번에는 부탁한 것만 남아야 해요. 책에서는 나머지 줄을 <code>...</code>로 줄였어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>...
+-  &lt;p&gt;교육장에서 걸어갈 수 있는 점심 가게를 모았어요.&lt;/p&gt;
++  &lt;p&gt;교육장에서 걸어서 10분 안에 가는 점심 가게를 모았어요.&lt;/p&gt;
+   &lt;p&gt;가격은 바뀔 수 있어요. 틀린 가격은 이슈로 알려 주세요.&lt;/p&gt;
+...
++| [둥근문만두](https://example.com/9) | 고기만두 | 7,000원 | 5분 | 02-0000-0009 | 화요일 |
++| [하늘우산카레](https://example.com/10) | 채소카레 | 9,000원 | 8분 | 02-0000-0010 | 일요일 |
++| [작은마당비빔밥](https://example.com/11) | 나물비빔밥 | 8,500원 | 7분 | 02-0000-0011 | 월요일 |</pre></details><p>가격이 정말 올랐을 수도 있어요. 그렇다면 가게에 확인한 사람이 다른 PR로 고쳐요. Git으로는 가격이 바뀌었다는 것까지만 알 수 있으니, 그 값을 쓸지는 팀이 정해요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>일마다 나눠 커밋하기</h2><p>AI에게 한 번에 맡겼어도 커밋까지 하나일 필요는 없어요. 가게 추가와 문장 수정은 다른 일이에요. 나눠 두면 나중에 문장만 되돌릴 수 있어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add places.md</span><span class="l">git commit -m &quot;가게 세 곳 추가&quot;</span><span class="l">git add index.html</span><span class="l">git commit -m &quot;걸어서 10분 안이라는 것을 소개 문장에 적음&quot;</span></pre></div><label class="tick"><input type="checkbox" data-c="ch14" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>커밋 메시지와 PR 설명 맡기기</h2><p>글로 정리하는 일도 부탁할 수 있어요. 이때는 <strong>바뀐 줄을 함께 주고</strong>, 모르는 것은 비워 두게 하세요. 아래처럼 써요.</p><div class="b f"><div><span>내용 예</span><button type="button">복사</button></div><pre>아래는 이번 PR에서 바뀐 내용이에요. PR 설명 초안을 써 주세요.
+
+- &#x27;무엇을 바꿨나요&#x27;, &#x27;왜 바꿨나요&#x27;, &#x27;확인한 것&#x27;, &#x27;봐 주었으면 하는 곳&#x27; 순서로요.
+- 바뀐 줄에 나온 사실만 쓰세요.
+- 이유나 확인 여부를 모르면 [사람이 채울 것]이라고 적어 주세요.
+- 커밋이나 push는 하지 마세요.
+
+이유: [왜 이 일을 했는지]
+확인한 것: [내가 직접 해 본 것]
+바뀐 내용: [git diff main의 출력]
+</pre></div><p>붙여 넣기 전에 바뀐 내용에 비밀값이나 연락처가 없는지 보세요. 초안이 오면 문장이 매끄러운지보다 사실인지부터 따져요. 이런 문장이 섞이기 쉬워요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s6">여기까지 했어요</label></section><section id="s7"><h2>마지막으로 읽고 올리기</h2><p>커밋을 마쳤으면 PR에 들어갈 것을 다시 봐요. Python이 없으면 첫 줄은 빼세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">python3 check_places.py</span><span class="l">git log --oneline main..ai-add-places</span><span class="l">git diff --stat main</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ git log --oneline main..ai-add-places
+a639b8f (HEAD -&gt; ai-add-places) 걸어서 10분 안이라는 것을 소개 문장에 적음
+73c7111 가게 세 곳 추가
+$ git diff --stat main
+ index.html | 2 +-
+ places.md  | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)</pre></details><p>파일은 둘, 커밋도 둘이에요. 번호는 책과 달라도 돼요. <code>index.html</code>을 브라우저로 열어 화면까지 본 뒤 올리세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git push -u origin ai-add-places</span></pre></div><p>PR 제목은 <code>가게 세 곳 추가, 소개 문장 다듬기</code>로 하고, 양식의 확인 칸은 정말 한 것만 체크해요. 부탁 밖 변경을 되돌린 일도 한 줄 적으면 리뷰하는 사람이 같은 곳을 눈여겨봐요. 초록 표시가 나오고 팀의 승인도 받으면 합쳐요. 혼자라면 <strong>Files changed</strong>를 한 번 더 읽고 합치세요.</p><p>합친 뒤에는 <code>main</code>을 새로 받고 다 쓴 브랜치를 지워요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d ai-add-places</span></pre></div><label class="tick"><input type="checkbox" data-c="ch14" data-s="s7">여기까지 했어요</label></section><section id="s8"><h2>더 알아보기: AI에게 폴더를 따로 주기</h2><p>AI가 일하는 동안 나도 파일을 고치면 변경이 섞여요. <code>git worktree</code>는 저장소 하나에 작업 폴더를 하나 더 붙이는 명령이에요. 두 폴더는 서로 다른 브랜치를 열고 커밋 기록은 함께 써요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git worktree add ../lunch-map-ai -b ai-try</span><span class="l">git worktree list</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>/Users/seoyun/lunch-map    9f8e153 [main]
+/Users/seoyun/lunch-map-ai 9f8e153 [ai-try]</pre></details><p>AI 도구에는 <code>lunch-map-ai</code> 폴더를 열어 줘요. <code>.env</code>처럼 커밋하지 않은 파일은 새 폴더에 따라가지 않아요. 하지만 접근을 막는 기능은 아니에요. AI가 옆 폴더의 <code>.env</code>를 읽거나 <code>git push</code>를 할 수도 있으니, 실행 전에 묻는 설정은 여기서도 켜 두세요.</p><p>써 봤으면 폴더와 브랜치를 치워요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git worktree remove ../lunch-map-ai</span><span class="l">git branch -d ai-try</span></pre></div><label class="tick"><input type="checkbox" data-c="ch14" data-s="s8">여기까지 했어요</label></section><section id="s9"><h2>자주 막히는 곳</h2><p><strong>브랜치를 만들지 않고 맡겨 버렸어요.</strong> <code>main</code>에 있어도 아직 커밋 전이면 괜찮아요. 지금 브랜치를 만들면 바뀐 내용이 따라와요.</p><details><summary>실행 결과 비교하기</summary><pre>$ git status --short --branch
+## main...origin/main
+ M README.md
+$ git switch -c ai-second-try
+Switched to a new branch &#x27;ai-second-try&#x27;</pre></details><p><strong>분명히 고쳤다는데 <code>git diff</code>가 비어 있어요.</strong> 도구가 <code>git add</code>까지 해 둔 상태예요. <code>--staged</code>를 붙여 담긴 것을 보세요.</p><details><summary>실행 결과 비교하기</summary><pre>$ git diff
+$ git diff --staged --stat
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)</pre></details><p>담긴 변경은 <code>git restore 파일</code>로 버려지지 않고, 다음 커밋에 함께 들어가요. <code>git restore --staged .</code>으로 먼저 꺼낸 뒤 <code>git diff</code>부터 다시 읽으세요.</p><p>둘 다 비어 있으면 커밋까지 했을 수 있어요. <code>git log --oneline -3</code>으로 보세요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s9">여기까지 했어요</label></section><section id="s10"><h2>연습 문제</h2><ol>
+<li><code>ai-second-try</code> 브랜치를 만들고 <code>README.md</code> 끝에 아무 줄이나 더한 뒤, <code>memo.txt</code>라는 새 파일을 만드세요. AI의 결과라 치고 모두 버려 보세요.</li>
+<li><code>style.css</code>를 예제 묶음의 것으로 다시 덮어쓰고, 바뀐 낱말만 보세요.</li>
+</ol><p>끝나면 <code>git restore style.css</code>, <code>git switch main</code>, <code>git branch -d ai-second-try</code>로 정리하세요.</p><label class="tick"><input type="checkbox" data-c="ch14" data-s="s10">여기까지 했어요</label></section><div class="pn"><a href="ch13.html">← 13장</a><a href="ch15.html">15장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>

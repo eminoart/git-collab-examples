@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3장 실습. 되돌리기: 저장 전, 커밋 전, 커밋 뒤</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 3장을 따라 하는 명령과 파일"><meta property="og:title" content="3장 실습. 되돌리기: 저장 전, 커밋 전, 커밋 뒤"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 3장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">저장만 했을 때: restore</a><a href="#s2">담았을 때: restore --staged</a><a href="#s3">방금 한 커밋을 고칠 때: commit --amend</a><a href="#s4">지난 커밋을 취소할 때: revert</a><a href="#s5">성급한 커밋을 풀 때: reset --soft</a><a href="#s6">파일까지 되돌릴 때: reset --hard</a><a href="#s7">자주 막히는 곳</a><a href="#s8">연습 문제</a></nav><article><h1>3장. 되돌리기: 저장 전, 커밋 전, 커밋 뒤</h1><p class="meta">50~70분 · 2장 다음 · 추가 설치 없음</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>저장, 담기, 커밋 단계에 맞춰 명령 고르기</li><li>이미 올린 커밋을 안전하게 취소하는 방법</li><li>사라진 커밋을 찾아 되살려 본 경험</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><section id="s1"><h2>저장만 했을 때: restore</h2><p><code>places.md</code>에서 세모지붕식당 가격을 <code>900원</code>으로 고치고 저장하세요. 일부러 내는 실수예요. 무엇이 바뀌었는지 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>diff --git a/places.md b/places.md
+index 5f5357a..a6a0411 100644
+--- a/places.md
++++ b/places.md
+@@ -2,6 +2,6 @@
+ 
+ | 가게 | 메뉴 | 가격 | 걸어서 |
+ |---|---|---|---|
+-| 세모지붕식당 | 김치찌개 | 9,000원 | 5분 |
++| 세모지붕식당 | 김치찌개 | 900원 | 5분 |
+ | 노란문국수 | 비빔국수 | 8,500원 | 7분 |
+ | 네모창분식 | 떡볶이 | 6,000원 | 4분 |</pre></details><div class="warn"><p><strong>조심하세요</strong></p>
+<p><code>git restore 파일</code>은 그 파일에서 담지도 커밋하지도 않은 변경을 버려요. 버린 내용은 Git으로 되살릴 수 없어요. 치기 전에 <code>git diff</code>로 버려도 되는 내용인지 꼭 읽으세요.</p></div><p>버릴 줄이 가격 하나뿐이니 되돌려요. 이어서 상태를 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git restore places.md</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+nothing to commit, working tree clean</pre></details><p>VS Code에 열린 <code>places.md</code>도 <code>9,000원</code>으로 돌아왔어요.</p><label class="tick"><input type="checkbox" data-c="ch03" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>담았을 때: restore --staged</h2><p>이번에는 두 파일을 고쳐요. <code>places.md</code> 마지막 줄에 초록의자김밥을 더해 아래처럼 만들고 저장하세요.</p><div class="b f"><div><span>places.md</span><button type="button">복사</button></div><pre># 점심 가게 목록
+
+| 가게 | 메뉴 | 가격 | 걸어서 |
+|---|---|---|---|
+| 세모지붕식당 | 김치찌개 | 9,000원 | 5분 |
+| 노란문국수 | 비빔국수 | 8,500원 | 7분 |
+| 네모창분식 | 떡볶이 | 6,000원 | 4분 |
+| 초록의자김밥 | 참치김밥 | 5,000원 | 3분 |
+</pre></div><p><code>style.css</code>에서는 제목 색 <code>navy</code>를 <code>red</code>로 바꾸고 저장해요. 끝부분이 이렇게 되면 돼요.</p><div class="b f"><div><span>style.css 가운데 이 부분</span><button type="button">복사</button></div><pre>h1 {
+  color: red;
+}
+</pre></div><p>색은 시험 삼아 바꾼 것인데, 급한 마음에 둘 다 담았다고 해 봐요. <code>git add .</code>의 점은 '이 폴더의 바뀐 것 모두'를 뜻해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add .</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	modified:   places.md
+	modified:   style.css</pre></details><p>괄호 안에 담기를 푸는 명령이 나와 있어요. <code>style.css</code>만 상자에서 꺼내요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git restore --staged style.css</span><span class="l">git status --short</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>M  places.md
+ M style.css</pre></details><p><code>style.css</code>의 <code>M</code>이 오른쪽 자리로 옮겨 갔어요. 담기만 풀렸고 빨간색으로 고친 내용은 파일에 그대로 있어요. <code>--staged</code>를 붙이면 파일 내용은 건드리지 않아요. 빼먹으면 앞 절처럼 고친 내용을 버리는 명령이 되니 한 번 더 보고 치세요.</p><label class="tick"><input type="checkbox" data-c="ch03" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>방금 한 커밋을 고칠 때: commit --amend</h2><p>담긴 가게 목록을 커밋하면서 메시지에 일부러 오타를 내요. <code>추가</code>를 <code>추기</code>로 적으세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -m &quot;초록의자김밥 추기&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[main 604123d] 초록의자김밥 추기
+ 1 file changed, 1 insertion(+)</pre></details><p><code>--amend</code>(어멘드)는 마지막 커밋을 새것으로 바꿔 줘요. 메시지를 제대로 적어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit --amend -m &quot;초록의자김밥 추가&quot;</span><span class="l">git log --oneline -2</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>6de6995 (HEAD -&gt; main) 초록의자김밥 추가
+3a19aaf 점심 지도 첫 화면 추가</pre></details><p>시험 삼아 바꾼 빨간색은 필요 없으니 버려요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git restore style.css</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+nothing to commit, working tree clean</pre></details><label class="tick"><input type="checkbox" data-c="ch03" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>지난 커밋을 취소할 때: revert</h2><p>도현이 표가 넓다고 해서 '걸어서' 칸을 지우기로 했어요. <code>places.md</code>를 아래 내용으로 바꾸고 저장하세요.</p><div class="b f"><div><span>places.md</span><button type="button">복사</button></div><pre># 점심 가게 목록
+
+| 가게 | 메뉴 | 가격 |
+|---|---|---|
+| 세모지붕식당 | 김치찌개 | 9,000원 |
+| 노란문국수 | 비빔국수 | 8,500원 |
+| 네모창분식 | 떡볶이 | 6,000원 |
+| 초록의자김밥 | 참치김밥 | 5,000원 |
+</pre></div><p><code>-a</code>는 전에 커밋한 적 있는 파일의 변경을 모두 담으면서 커밋해요. 고친 파일이 하나뿐일 때 쓰면 편하고, 새 파일은 담지 않아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;표에서 걸어서 칸 삭제&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[main 64c31bf] 표에서 걸어서 칸 삭제
+ 1 file changed, 6 insertions(+), 6 deletions(-)</pre></details><p><code>git revert</code>는 그 커밋과 정반대로 고친 새 커밋을 만들어요. 이것을 <strong>되돌림 커밋</strong>(revert commit)이라고 해요. 명령 끝의 <code>HEAD</code>는 취소할 커밋, 곧 방금 한 커밋을 가리켜요. <code>--no-edit</code>는 메시지를 자동으로 쓰라는 뜻이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git revert --no-edit HEAD</span><span class="l">git log --oneline -4</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>9a99968 (HEAD -&gt; main) Revert &quot;표에서 걸어서 칸 삭제&quot;
+64c31bf 표에서 걸어서 칸 삭제
+6de6995 초록의자김밥 추가
+3a19aaf 점심 지도 첫 화면 추가</pre></details><p>취소한 커밋이 사라지지 않고, 그 위에 <code>Revert</code> 커밋이 하나 늘었어요. 칸을 지웠다가 되살린 일이 둘 다 남아요. 내용도 확인해요. 책에서는 어느 커밋을 되돌렸는지 알리는 줄과 비슷한 줄을 <code>...</code>로 줄였어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git show HEAD</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>commit 9a99968d3d5f7caf069b78491ed6af7ad8d07631 (HEAD -&gt; main)
+Author: 서윤 &lt;seoyun@example.com&gt;
+Date:   Tue Jan 5 10:42:00 2027 +0900
+
+    Revert &quot;표에서 걸어서 칸 삭제&quot;
+...
+-| 가게 | 메뉴 | 가격 |
+...
++| 가게 | 메뉴 | 가격 | 걸어서 |
+...</pre></details><label class="tick"><input type="checkbox" data-c="ch03" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>성급한 커밋을 풀 때: reset --soft</h2><p>이번에는 가게마다 전화번호 칸을 더해요. 번호는 연습용으로 지어낸 거예요. <code>places.md</code>를 아래처럼 바꾸고 저장하세요.</p><div class="b f"><div><span>places.md</span><button type="button">복사</button></div><pre># 점심 가게 목록
+
+| 가게 | 메뉴 | 가격 | 걸어서 | 전화 |
+|---|---|---|---|---|
+| 세모지붕식당 | 김치찌개 | 9,000원 | 5분 | 02-0000-0001 |
+| 노란문국수 | 비빔국수 | 8,500원 | 7분 | 02-0000-0002 |
+| 네모창분식 | 떡볶이 | 6,000원 | 4분 | 02-0000-0003 |
+| 초록의자김밥 | 참치김밥 | 5,000원 | 3분 | 02-0000-0004 |
+</pre></div><p>급한 마음에 <code>임시 저장</code>이라고 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;임시 저장&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[main 1844807] 임시 저장
+ 1 file changed, 6 insertions(+), 6 deletions(-)</pre></details><p><code>git reset</code>은 지금 서 있는 자리를 지난 커밋으로 옮겨요. <code>--soft</code>를 붙이면 커밋만 풀리고, 파일과 담은 내용은 그대로예요. <code>HEAD~1</code>은 하나 앞 커밋이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reset --soft HEAD~1</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	modified:   places.md</pre></details><p>커밋 직전으로 돌아왔어요. 메시지를 제대로 써서 다시 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -m &quot;가게마다 전화번호 칸 추가&quot;</span><span class="l">git log --oneline -3</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>cb54cd7 (HEAD -&gt; main) 가게마다 전화번호 칸 추가
+9a99968 Revert &quot;표에서 걸어서 칸 삭제&quot;
+64c31bf 표에서 걸어서 칸 삭제</pre></details><p>메시지만 고칠 때는 <code>--amend</code>가 짧아요. <code>--soft</code>는 커밋을 풀어 둘로 나누거나 담은 것을 다시 고를 때 써요. 둘 다 아직 올리지 않은 커밋에만 쓰세요.</p><p>그림 3-2에서 앞 절의 <code>revert</code>와 비교해 보세요. <code>revert</code>는 커밋이 하나 늘고, <code>reset</code>은 마지막 커밋이 목록에서 빠져요.</p><label class="tick"><input type="checkbox" data-c="ch03" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>파일까지 되돌릴 때: reset --hard</h2><div class="warn"><p><strong>조심하세요</strong></p>
+<p><code>git reset --hard</code>는 커밋을 풀면서 파일 내용까지 옛 커밋으로 덮어써요. 커밋하지 않은 변경은 Git으로 되살릴 수 없어요. 치기 전에 <code>git status --short</code>가 <strong>아무것도 출력하지 않는지</strong> 확인하세요. 무언가 나오면 멈추세요. 버려도 되는 내용이면 <code>git restore 파일</code>로 버리고 다시 확인하세요. 남길 내용이면 커밋하더라도 이 폴더에서는 치지 마세요. 앞 커밋으로 돌아가면 방금 한 커밋까지 풀려요. 연습은 폴더를 복사해서 하세요.</p></div><p>돌아갈 곳은 그 바로 앞의 <code>Revert</code> 커밋이에요. 위의 <code>git log --oneline -3</code> 결과에서 둘째 줄 번호를 먼저 적어 두세요. 책에서는 <code>9a99968</code>이에요. 이어서 커밋하지 않은 변경이 있는지 확인해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status --short</span></pre></div><p>아무것도 나오지 않으면 모두 커밋된 상태예요. 그럴 때만 다음 명령을 치세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reset --hard HEAD~1</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>HEAD is now at 9a99968 Revert &quot;표에서 걸어서 칸 삭제&quot;</pre></details><p><code>HEAD is now at</code> 뒤의 번호가 적어 둔 번호와 같은지 보세요. <code>git log --oneline</code>을 치면 전화번호 커밋이 안 보여요. VS Code의 <code>places.md</code>에서도 전화 칸이 없어졌어요.</p><h3>reflog로 되살리기</h3><p>Git은 내가 서 있던 자리가 바뀔 때마다 따로 적어 둬요. 그 목록을 보는 명령이 <code>git reflog</code>(레프로그)예요. <code>-5</code>는 최근 다섯 줄이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reflog -5</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>9a99968 (HEAD -&gt; main) HEAD@{0}: reset: moving to HEAD~1
+cb54cd7 HEAD@{1}: commit: 가게마다 전화번호 칸 추가
+9a99968 (HEAD -&gt; main) HEAD@{2}: reset: moving to HEAD~1
+1844807 HEAD@{3}: commit: 임시 저장
+9a99968 (HEAD -&gt; main) HEAD@{4}: revert: Revert &quot;표에서 걸어서 칸 삭제&quot;</pre></details><p>위가 가장 최근이에요. <code>HEAD@{1}</code>은 방금 움직이기 바로 전 자리이고, 거기에 전화번호 커밋이 있어요. 중간에 다른 명령을 더 쳤다면 숫자가 다를 수 있어요. <code>가게마다 전화번호 칸 추가</code>라고 적힌 줄의 <code>HEAD@{…}</code>를 쓰세요.</p><p>되살리는 데도 <code>reset --hard</code>를 쓰니 <code>git status --short</code>가 비어 있는지 다시 보고 쳐요. 중괄호가 다르게 읽히지 않도록 큰따옴표로 감싸요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reset --hard &quot;HEAD@{1}&quot;</span><span class="l">git log --oneline</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>cb54cd7 (HEAD -&gt; main) 가게마다 전화번호 칸 추가
+9a99968 Revert &quot;표에서 걸어서 칸 삭제&quot;
+64c31bf 표에서 걸어서 칸 삭제
+6de6995 초록의자김밥 추가
+3a19aaf 점심 지도 첫 화면 추가
+cffefc0 가게 목록이 어디 있는지 안내
+59551b2 네모창분식 추가, 노란문국수 가격 수정
+ca1ba8e 점심 가게 두 곳 추가
+867b3db 점심 지도 소개 글 추가</pre></details><p>커밋 아홉 개가 모두 돌아왔어요. 다만 이렇게 떨어져 나온 커밋은 기본 설정에서 30일쯤 지나면 정리 대상이 돼요. 사라진 것을 알았으면 바로 찾으세요. 커밋한 적 없는 내용은 <code>git reflog</code>에도 없어요.</p><label class="tick"><input type="checkbox" data-c="ch03" data-s="s6">여기까지 했어요</label></section><section id="s7"><h2>자주 막히는 곳</h2><p><strong>revert가 안 된대요.</strong></p><details><summary>실행 결과 비교하기</summary><pre>$ git revert --no-edit HEAD
+error: Your local changes to the following files would be overwritten by merge:
+	places.md
+Please commit your changes or stash them before you merge.
+Aborting
+fatal: revert failed</pre></details><p><code>places.md</code>에 커밋하지 않은 변경이 있어서 Git이 멈췄어요. 잃어버린 것은 없어요. 남길 내용이면 커밋하고, 버릴 내용이면 <code>git restore places.md</code>를 한 뒤 다시 하세요. 문구에 나온 <code>stash</code>는 잠시 치워 두는 방법이고 7장에서 배워요.</p><p><strong>reset --hard를 했는데 고치던 내용이 없어졌어요.</strong></p><details><summary>실행 결과 비교하기</summary><pre>$ git status --short
+ M README.md
+$ git reset --hard HEAD
+HEAD is now at 4766c37 김밥 가격 수정
+$ git status --short
+$ git reflog -1
+4766c37 (HEAD -&gt; main) HEAD@{0}: reset: moving to HEAD</pre></details><p>VS Code에서 그 파일을 아직 닫지 않았다면 <code>Ctrl+Z</code>를 눌러 보세요.</p><p><strong>갑자기 메시지를 쓰는 화면이 열렸어요.</strong></p><p><code>git revert</code>에서 <code>--no-edit</code>를 빼면 메시지를 고치라고 편집기가 열려요. VS Code 탭이면 그대로 저장하고 탭을 닫으세요. 터미널 안에서 열렸다면 <code>Esc</code>를 누르고 <code>:wq</code>를 친 뒤 <code>Enter</code>를 누르면 자동 메시지로 끝나요.</p><label class="tick"><input type="checkbox" data-c="ch03" data-s="s7">여기까지 했어요</label></section><section id="s8"><h2>연습 문제</h2><p>복사본에서 해 보세요. 아래 명령 뒤 <strong>File → Open Folder</strong>로 <code>practice-3</code>을 열고 터미널도 새로 열어요. 끝나면 같은 방법으로 <code>lunch-map</code>을 다시 여세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ~</span><span class="l">cp -r lunch-map practice-3</span></pre></div><ol>
+<li><code>README.md</code> 끝에 <code>메모</code>라고 한 줄 더해 저장하고 담으세요. 담기를 푼 뒤 내용까지 되돌려 보세요.</li>
+<li><code>rule.md</code>를 만들어 <code># 약속</code>이라고 적고 <code>약속 파일 추가</code>로 커밋하세요. 그다음 한 줄 띄고 <code>- 가격은 직접 확인한다</code>를 더해 같은 커밋에 넣어 보세요. 커밋 수는 하나만 늘어야 해요.</li>
+</ol><label class="tick"><input type="checkbox" data-c="ch03" data-s="s8">여기까지 했어요</label></section><div class="pn"><a href="ch02.html">← 2장</a><a href="ch04.html">4장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>

@@ -1,0 +1,65 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10장 실습. 코드를 몰라도 하는 리뷰: 의견 남기고 받아들이기</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 10장을 따라 하는 명령과 파일"><meta property="og:title" content="10장 실습. 코드를 몰라도 하는 리뷰: 의견 남기고 받아들이기"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 10장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">리뷰할 PR 올리기</a><a href="#s2">내려받아 직접 열어 보기</a><a href="#s3">의견 쓰기</a><a href="#s4">의견을 받아 고치기</a><a href="#s5">마지막으로 읽고 합치기</a><a href="#s6">자주 막히는 곳</a><a href="#s7">연습 문제</a></nav><article><h1>10장. 코드를 몰라도 하는 리뷰: 의견 남기고 받아들이기</h1><p class="meta">40~60분 · 9장 다음 · GitHub 계정</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>문구, 링크, 화면을 살피는 리뷰 항목</li><li>이유와 대안을 함께 적은 리뷰 의견</li><li>받은 의견을 반영해 같은 PR에 다시 올리기</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><div class="id"><label for="gid">내 GitHub 사용자 이름</label><input id="gid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: seoyun-map"><small>적어 두면 명령과 파일 내용의 <code>YOUR-ID</code>가 내 이름으로 바뀌어요. 계정이 아직 없으면 비워 두세요.</small></div><section id="s1"><h2>리뷰할 PR 올리기</h2><p><code>lunch-map</code> 폴더에서 새 브랜치를 만들어요. 9장을 마쳤다면 <code>main</code>은 최신 상태예요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch -c price-notice</span></pre></div><p>VS Code에서 <code>index.html</code>을 열어요. 소개 문단 아래에 가격 안내 한 줄을 더하고 저장하세요. 띄어쓰기와 말투를 일부러 틀리게 썼으니 그대로 옮기면 돼요.</p><div class="b f"><div><span>index.html 가운데 이 부분</span><button type="button">복사</button></div><pre>  &lt;h1&gt;점심 지도&lt;/h1&gt;
+  &lt;p&gt;교육장에서 걸어갈 수 있는 점심 가게를 모았어요.&lt;/p&gt;
+  &lt;p&gt;가격은 바뀔수 있으니 알아서 확인하세요.&lt;/p&gt;
+
+  &lt;h2&gt;이번 주 추천&lt;/h2&gt;
+</pre></div><p>커밋하고 올려요. 커밋 번호는 책과 다르게 나와요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;가격이 바뀔 수 있다는 안내 추가&quot;</span><span class="l">git push -u origin price-notice</span></pre></div><p>GitHub에서 9장과 같은 순서로 PR을 여세요. 제목은 <code>가격 안내 문구 추가</code>로 하고, 설명 칸에는 이렇게 적어요.</p><div class="b f"><div><span>내용 예</span><button type="button">복사</button></div><pre>## 무엇을 바꿨나요
+첫 화면 소개 아래에 가격이 바뀔 수 있다는 안내를 넣었어요.
+
+## 봐 주셨으면 하는 것
+손님이 읽기에 말투가 괜찮은지 봐 주세요.
+</pre></div><p>무엇을 봐 달라고 적으면 리뷰하는 사람이 덜 헤매요. 팀이라면 PR 오른쪽 <strong>Reviewers</strong>(리뷰어)에서 볼 사람을 골라요. 협업자로 초대한 사람이 목록에 나와요.</p><label class="tick"><input type="checkbox" data-c="ch10" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>내려받아 직접 열어 보기</h2><p>문구는 웹에서 읽으면 되지만 화면은 열어 봐야 알아요. 리뷰하는 사람도 PR의 브랜치를 자기 컴퓨터로 받아요. 도현 폴더로 가서 해 볼게요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull</span><span class="l">git switch price-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ git switch price-notice
+branch &#x27;price-notice&#x27; set up to track &#x27;origin/price-notice&#x27;.
+Switched to a new branch &#x27;price-notice&#x27;</pre></details><p>파일 탐색기나 Finder에서 <code>lunch-map-dohyun</code> 폴더의 <code>index.html</code>을 두 번 눌러 브라우저로 여세요.</p><p>무엇이 바뀌었는지는 터미널에서도 읽을 수 있어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff main...price-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>@@ -9,6 +9,7 @@
+ &lt;body&gt;
+   &lt;h1&gt;점심 지도&lt;/h1&gt;
+   &lt;p&gt;교육장에서 걸어갈 수 있는 점심 가게를 모았어요.&lt;/p&gt;
++  &lt;p&gt;가격은 바뀔수 있으니 알아서 확인하세요.&lt;/p&gt;
+ 
+   &lt;h2&gt;이번 주 추천&lt;/h2&gt;
+   &lt;table&gt;</pre></details><p>다 봤으면 <code>main</code>으로 돌려놓고 내 폴더로 와요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">cd ../lunch-map</span></pre></div><label class="tick"><input type="checkbox" data-c="ch10" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>의견 쓰기</h2><h3>웹에서 줄에 의견을 달아요</h3><p>GitHub에서 PR #2를 열고 <strong>Files changed</strong>(바뀐 파일)로 가요. 혼자 실습한다면 자기 계정으로 하린 역할까지 하세요.</p><ol>
+<li>가격 안내 줄에 마우스를 올리면 줄 옆에 파란 <strong>+</strong> 버튼이 나와요. 그 줄에 의견을 다는 버튼이에요.</li>
+<li>의견을 쓰고 <strong>Start a review</strong>(리뷰 시작)를 눌러요. 이렇게 하면 의견을 모았다가 한꺼번에 보내요.</li>
+<li>다 읽은 파일에는 <strong>Viewed</strong>(읽음)를 표시해요.</li>
+</ol><p>2번에서 쓸 첫 의견은 이래요.</p><div class="b f"><div><span>의견과 답글에 쓸 내용</span><button type="button">복사</button></div><pre>&quot;바뀔 수&quot;로 띄어 써야 해요. &quot;알아서&quot;는 차갑게 읽힐 수 있어요.
+틀린 가격을 어디에 알리면 되는지 적으면 어떨까요?
+</pre></div><h3>고친 문장을 제안으로 보내요</h3><ol>
+<li><strong>Files changed</strong>에서 <code>여기&lt;/a&gt;</code>가 있는 줄을 찾아요. 이번에 바뀐 줄이 아니라 접혀 있을 거예요. 줄 번호 옆 펼치기 화살표를 누르세요.</li>
+<li>그 줄의 <strong>+</strong>를 누르고, 의견 칸 위에서 제안(<strong>Suggestion</strong>) 아이콘을 눌러요. 글자 없이 그림만 있는 버튼이에요.</li>
+<li>맞게 눌렀다면 의견 칸에 지금 줄이 채워지고, 그 위아래에 백틱(<code>`</code>) 세 개로 된 줄이 생겨요. 이 두 줄은 제안이라는 표시니 그대로 두세요. 사이의 <code>여기&lt;/a&gt;</code>만 <code>전체 가게 목록 보기&lt;/a&gt;</code>로 바꾸고, 앞의 빈칸도 지우지 않아요.</li>
+<li>백틱 줄보다 위에 이유를 한 줄 적어요. "'여기'만으로는 어디로 가는지 알기 어려워요."</li>
+<li>리뷰에 더하는 버튼(<strong>Add review comment</strong>)을 눌러요.</li>
+</ol><p>바뀌지 않은 줄이라도 이 PR에서 고친 파일 안에 있으면 의견과 제안을 달 수 있어요. 고치지 않은 파일에는 달 수 없으니 PR 첫 탭에 글로 남기세요. 줄을 펼쳐도 <strong>+</strong>가 나오지 않으면 예전 화면을 켜 둔 거예요. 새 화면으로 바꾸거나, 아래 '제안을 받아요'의 직접 고치는 방법을 쓰세요.</p><p>PR에서 바꾸지 않은 줄까지 의견을 달면 일이 늘기도 해요. 이번처럼 한 단어면 함께 고치고, 일이 커지면 "다음 PR에서 할까요?"라고 물으세요.</p><h3>결론을 골라 보내요</h3><p>의견을 다 달았으면 위쪽 <strong>Submit review</strong>(리뷰 보내기) 버튼을 눌러 결론을 골라요. 예전 화면에서는 <strong>Review changes</strong>예요. 전체를 본 의견도 한 줄 적어요.</p><p><strong>Request changes</strong>를 골라도 지금은 병합 버튼이 막히지 않아요. 막으려면 승인을 꼭 받게 하는 규칙이 있어야 해요(12장에서 배워요).</p><p>이번 의견에는 <strong>Request changes</strong>까지 필요 없어요. 자기 PR은 승인할 수 없으니, 혼자 실습한다면 <strong>Comment</strong>를 고르고 창 안의 <strong>Submit review</strong>를 한 번 더 누르세요.</p><label class="tick"><input type="checkbox" data-c="ch10" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>의견을 받아 고치기</h2><h3>직접 고쳐 다시 올려요</h3><p>이제 서윤으로 돌아와요. <code>lunch-map</code> 폴더에서 <code>git switch price-notice</code>를 쳐서 작업하던 브랜치로 맞춰요. 그다음 <code>index.html</code>의 안내 문장을 이렇게 고치고 저장하세요.</p><div class="b f"><div><span>index.html 가운데 이 부분</span><button type="button">복사</button></div><pre>  &lt;p&gt;가격은 바뀔 수 있어요. 틀린 가격은 이슈로 알려 주세요.&lt;/p&gt;
+</pre></div><p>이슈는 할 일이나 문제, 질문을 적는 저장소의 게시글이에요(11장에서 배워요). 커밋하기 전에 바뀐 말을 봐요. <code>--word-diff</code>는 줄이 아니라 낱말로 비교해 줘서, 문장을 고쳤을 때 읽기 편해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff --word-diff</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>  &lt;p&gt;가격은 [-바뀔수 있으니 알아서 확인하세요.&lt;/p&gt;-]{+바뀔 수 있어요. 틀린 가격은 이슈로 알려 주세요.&lt;/p&gt;+}</pre></details><p><code>[-</code>와 <code>-]</code> 사이가 지운 말, <code>{+</code>와 <code>+}</code> 사이가 더한 말이에요. PR을 새로 열 필요는 없어요. 같은 브랜치에 커밋하고 올리면 PR에 저절로 더해져요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;리뷰 반영: 안내 문구를 부드럽게 고침&quot;</span><span class="l">git push</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>To https://github.com/YOUR-ID/lunch-map.git
+   c8eb57d..6bf1adc  price-notice -&gt; price-notice</pre></details><h3>제안을 받아요</h3><p>두 번째 의견은 웹에서 받아요. PR의 제안 아래 <strong>Commit suggestion</strong>(제안 커밋)을 누르세요. 메시지를 <code>링크 이름을 알아보기 쉽게 바꿈</code>으로 고치고 <strong>Commit changes</strong>(변경 커밋)를 눌러요.</p><p>제안을 달지 못했다면 웹에서 직접 고쳐도 결과가 같아요. 저장소 첫 화면의 브랜치 목록에서 <code>price-notice</code>를 고르고, <code>index.html</code>의 연필 버튼으로 '여기'를 바꾼 뒤 같은 메시지로 커밋하세요.</p><p>웹에서 커밋이 생겼으니 내 폴더에도 받아요. 그리고 마지막 기록을 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git pull</span><span class="l">git log -1</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>commit 91adc839f4d1234de4481ed0cd642cc444194a22 (HEAD -&gt; price-notice, origin/price-notice)
+Author: 서윤 &lt;seoyun@example.com&gt;
+Date:   Mon Jan 11 14:45:00 2027 +0900
+
+    링크 이름을 알아보기 쉽게 바꿈
+    
+    Co-authored-by: 하린 &lt;harin@example.com&gt;</pre></details><h3>답글로 마무리해요</h3><p>고치기만 하고 말이 없으면 상대는 다시 처음부터 읽어야 해요. 의견 아래의 답글 칸에 어떻게 했는지 한 줄씩 적어요. 한꺼번에 알리고 싶으면 PR에 새 의견을 하나 쓰고 이렇게 모아 적어도 돼요.</p><div class="b f"><div><span>의견과 답글에 쓸 내용</span><button type="button">복사</button></div><pre>의견 1은 고쳤어요. 틀린 가격은 이슈로 알려 달라고 적었어요.
+의견 2는 제안을 그대로 받았어요.
+휴대전화 화면은 아직 못 봤어요. 확인하고 답할게요.
+</pre></div><p>아직 못 한 일도 그대로 적었어요. 답할 말이 떠오르지 않을 때는 상황에 맞게 골라 쓰세요.</p><p>받은 의견을 모두 반영하지 않아도 돼요. 대신 고치지 않을 때는 이유를 남기세요. 이야기가 끝난 의견은 <strong>Resolve conversation</strong>(대화 해결)을 눌러 접어요. 답글이 서너 번 오가도 정해지지 않으면 직접 말로 이야기하고, 정한 것만 PR에 적어요.</p><label class="tick"><input type="checkbox" data-c="ch10" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>마지막으로 읽고 합치기</h2><p>합치기 전에 바뀐 것을 처음부터 다시 읽어요. 의견을 반영하다 다른 줄을 건드리는 일도 있으니까요. 답글에 남겨 둔 휴대전화 화면도 지금 확인하고 결과를 적으세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git log --oneline main..price-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>91adc83 (HEAD -&gt; price-notice, origin/price-notice) 링크 이름을 알아보기 쉽게 바꿈
+6bf1adc 리뷰 반영: 안내 문구를 부드럽게 고침
+c8eb57d 가격이 바뀔 수 있다는 안내 추가</pre></details><p>팀이라면 고친 뒤 오른쪽 <strong>Reviewers</strong>의 이름 옆 다시 요청 버튼을 누르고, 리뷰어가 <strong>Approve</strong>를 누르면 합쳐요. 혼자라면 <strong>Files changed</strong>를 한 번 더 읽고 합쳐요. 9장처럼 <strong>Merge pull request</strong>와 <strong>Delete branch</strong>를 누른 뒤 내 컴퓨터를 정리하세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d price-notice</span></pre></div><p><code>--prune</code>을 <code>pull</code>에 붙이면 받기와 지워진 브랜치 정리를 한 번에 해요. 도현 폴더에도 같은 이름의 브랜치가 남아 있으니 함께 치워요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull --prune</span><span class="l">git branch -d price-notice</span><span class="l">cd ../lunch-map</span><span class="l">git log --oneline --graph -6</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   e180074 (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #2 from YOUR-ID/price-notice
+|\  
+| * 91adc83 링크 이름을 알아보기 쉽게 바꿈
+| * 6bf1adc 리뷰 반영: 안내 문구를 부드럽게 고침
+| * c8eb57d 가격이 바뀔 수 있다는 안내 추가
+|/  
+*   1f7bfdc Merge pull request #1 from YOUR-ID/add-map-link</pre></details><label class="tick"><input type="checkbox" data-c="ch10" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>자주 막히는 곳</h2><p><strong>제안을 받은 뒤 <code>git push</code>가 거절돼요.</strong> 웹에서 생긴 커밋이 내 폴더에 아직 없어서예요. 받은 뒤 다시 올리세요. 아래의 <code>try-notice</code>는 예로 만든 브랜치 이름이고, <code>...</code>은 줄인 곳이에요.</p><details><summary>실행 결과 비교하기</summary><pre>$ git push
+To https://github.com/YOUR-ID/lunch-map.git
+ ! [rejected]        try-notice -&gt; try-notice (fetch first)
+...
+$ git pull --no-edit
+...
+$ git push
+To https://github.com/YOUR-ID/lunch-map.git
+   760c5be..d18eafe  try-notice -&gt; try-notice</pre></details><p><strong>Approve를 고를 수 없어요.</strong> 내가 연 PR이라서 그래요. <strong>Comment</strong>로 남기세요.</p><p><strong>내가 남긴 의견이 상대에게 안 보여요.</strong> <strong>Start a review</strong>로 모으기만 하고 보내지 않은 상태예요. <strong>Submit review</strong>까지 눌러야 보여요.</p><label class="tick"><input type="checkbox" data-c="ch10" data-s="s6">여기까지 했어요</label></section><section id="s7"><h2>연습 문제</h2><ol>
+<li>도현이 만든 커밋만 골라 보세요.</li>
+<li>방금 합친 브랜치의 마지막 커밋을 바뀐 파일과 함께 보세요.</li>
+<li>"디자인이 좀 별로네요"를 받은 사람이 고칠 수 있는 의견으로 바꿔 쓰세요.</li>
+</ol><label class="tick"><input type="checkbox" data-c="ch10" data-s="s7">여기까지 했어요</label></section><div class="pn"><a href="ch09.html">← 9장</a><a href="ch11.html">11장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>

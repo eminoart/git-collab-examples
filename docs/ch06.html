@@ -1,0 +1,96 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6장 실습. 남이 읽는 저장소 만들기: README와 공개 페이지</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 6장을 따라 하는 명령과 파일"><meta property="og:title" content="6장 실습. 남이 읽는 저장소 만들기: README와 공개 페이지"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 6장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">받고 시작하기</a><a href="#s2">README 쓰기</a><a href="#s3">첫 화면 다듬기</a><a href="#s4">공개 페이지 열기</a><a href="#s5">GitHub에서 바로 고치기</a><a href="#s6">자주 막히는 곳</a><a href="#s7">연습 문제</a></nav><article><h1>6장. 남이 읽는 저장소 만들기: README와 공개 페이지</h1><p class="meta">40~60분 · 5장 다음 · GitHub 계정</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>보는 곳과 참여 방법을 담은 소개 글</li><li>주소만 알면 열리는 점심 지도 페이지</li><li>공개 여부와 라이선스를 정하는 기준</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><div class="id"><label for="gid">내 GitHub 사용자 이름</label><input id="gid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: seoyun-map"><small>적어 두면 명령과 파일 내용의 <code>YOUR-ID</code>가 내 이름으로 바뀌어요. 계정이 아직 없으면 비워 두세요.</small></div><section id="s1"><h2>받고 시작하기</h2><p>5장에서 정한 순서대로 받는 일부터 해요. 터미널이 도현 폴더에 있을 수 있으니 <code>lunch-map</code>으로 옮긴 뒤 받으세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map</span><span class="l">git pull</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>Already up to date.</pre></details><p>이미 최신이라는 말이에요. 이제 고쳐도 돼요.</p><label class="tick"><input type="checkbox" data-c="ch06" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>README 쓰기</h2><p><code>README.md</code>는 GitHub 저장소 첫 화면에 펼쳐져 보이는 파일이에요. 처음 온 사람은 이 글을 읽고 더 볼지 정해요. 길게 쓸 필요는 없고 네 가지에 답하면 돼요.</p><p>VS Code에서 <code>lunch-map</code>의 <code>README.md</code>를 열고, 내용을 모두 지운 뒤 아래 글로 바꿔 저장하세요. 링크 속 <code>YOUR-ID</code>는 자기 GitHub 사용자 이름으로 바꿔요. 이 주소는 뒤에서 공개 페이지를 켜야 열려요.</p><div class="b f"><div><span>README.md</span><button type="button">복사</button></div><pre># 점심 지도
+
+교육장에서 걸어갈 수 있는 점심 가게를 모아요.
+
+## 바로 보기
+
+- 페이지: https://YOUR-ID.github.io/lunch-map/
+- 가게 목록: [places.md](places.md)
+
+## 가게를 더하는 방법
+
+1. `places.md`를 열어요.
+2. 표 맨 아래에 **한 줄**을 더해요.
+3. 모든 칸을 채워요.
+
+## 만드는 사람
+
+- 서윤: 기획
+- 도현: 디자인
+- 하린: 마케팅
+- 준호: 개발
+</pre></div><h3>마크다운 읽기</h3><p><code>.md</code> 파일에 쓰는 이 표기법을 <strong>마크다운</strong>(Markdown)이라고 해요. 글 앞뒤에 기호를 붙여 제목이나 목록을 표시해요. 방금 쓴 글에 자주 쓰는 표기가 거의 다 들어 있어요.</p><p>VS Code에서는 올리기 전에 모양을 볼 수 있어요. <code>README.md</code>를 연 채 <code>Ctrl+Shift+V</code>를 누르세요. macOS는 <code>Cmd+Shift+V</code>예요. 글과 나란히 보려면 편집 화면 오른쪽 위의 <strong>Open Preview to the Side</strong>(옆에 미리 보기 열기) 버튼을 눌러요.</p><h3>커밋하기</h3><p>바뀐 줄 수를 보고 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff --stat</span><span class="l">git commit -a -m &quot;처음 온 사람이 읽을 README로 정리&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre> README.md | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)</pre></details><label class="tick"><input type="checkbox" data-c="ch06" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>첫 화면 다듬기</h2><p><code>index.html</code>을 열고 전체를 아래 내용으로 바꿔 저장하세요.</p><div class="b f"><div><span>index.html</span><button type="button">복사</button></div><pre>&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+  &lt;title&gt;점심 지도&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;점심 지도&lt;/h1&gt;
+  &lt;p&gt;교육장에서 걸어갈 수 있는 점심 가게를 모았어요.&lt;/p&gt;
+
+  &lt;h2&gt;이번 주 추천&lt;/h2&gt;
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;가게&lt;/th&gt;&lt;th&gt;메뉴&lt;/th&gt;&lt;th&gt;걸어서&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;세모지붕식당&lt;/td&gt;&lt;td&gt;김치찌개&lt;/td&gt;&lt;td&gt;5분&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;네모창분식&lt;/td&gt;&lt;td&gt;떡볶이&lt;/td&gt;&lt;td&gt;4분&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;초록의자김밥&lt;/td&gt;&lt;td&gt;참치김밥&lt;/td&gt;&lt;td&gt;3분&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+
+  &lt;footer&gt;서윤, 도현, 하린, 준호가 만들어요.&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></div><p>커밋하기 전에 바뀐 줄을 읽어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>   &lt;h2&gt;이번 주 추천&lt;/h2&gt;
+-  &lt;ul&gt;
+-    &lt;li&gt;세모지붕식당: 김치찌개&lt;/li&gt;
+-    &lt;li&gt;네모창분식: 떡볶이&lt;/li&gt;
+-  &lt;/ul&gt;
++  &lt;table&gt;
++    &lt;tr&gt;&lt;th&gt;가게&lt;/th&gt;&lt;th&gt;메뉴&lt;/th&gt;&lt;th&gt;걸어서&lt;/th&gt;&lt;/tr&gt;
++    &lt;tr&gt;&lt;td&gt;세모지붕식당&lt;/td&gt;&lt;td&gt;김치찌개&lt;/td&gt;&lt;td&gt;5분&lt;/td&gt;&lt;/tr&gt;
++    &lt;tr&gt;&lt;td&gt;네모창분식&lt;/td&gt;&lt;td&gt;떡볶이&lt;/td&gt;&lt;td&gt;4분&lt;/td&gt;&lt;/tr&gt;
++    &lt;tr&gt;&lt;td&gt;초록의자김밥&lt;/td&gt;&lt;td&gt;참치김밥&lt;/td&gt;&lt;td&gt;3분&lt;/td&gt;&lt;/tr&gt;
++  &lt;/table&gt;
++
++  &lt;footer&gt;서윤, 도현, 하린, 준호가 만들어요.&lt;/footer&gt;</pre></details><p>목록 네 줄이 빠지고 표와 만든 사람이 들어왔어요. 예상한 곳만 바뀌었으니 커밋하고 올려요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;추천 가게를 표로 보여 주고 만든 사람 표시&quot;</span><span class="l">git push</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>To https://github.com/YOUR-ID/lunch-map.git
+   68e508d..842c113  main -&gt; main</pre></details><p>브라우저에서 저장소를 새로 고치면 파일 목록 아래에 README가 펼쳐져 보여요.</p><label class="tick"><input type="checkbox" data-c="ch06" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>공개 페이지 열기</h2><p><strong>GitHub Pages</strong>는 저장소에 있는 HTML 파일을 웹 페이지로 보여 주는 기능이에요. 공개 저장소에서는 무료 계정으로도 쓸 수 있어요. 켜는 순서는 이래요.</p><ol>
+<li>저장소 위쪽 메뉴에서 <strong>Settings</strong>(설정)를 눌러요.</li>
+<li>왼쪽 <strong>Code, planning, and automation</strong> 아래의 <strong>Pages</strong>를 눌러요.</li>
+<li><strong>Build and deployment</strong>의 <strong>Source</strong>(가져올 곳)를 <strong>Deploy from a branch</strong>(브랜치에서 내보내기)로 골라요.</li>
+<li>브랜치는 <code>main</code>, 폴더는 <code>/ (root)</code>를 골라요. 저장소 맨 위에 있는 파일을 쓰겠다는 뜻이에요.</li>
+<li><strong>Save</strong>(저장)를 눌러요.</li>
+</ol><p>페이지가 만들어지는 데 시간이 조금 걸려요. 잠시 기다렸다가 <code>https://YOUR-ID.github.io/lunch-map/</code>에 들어가 보세요. 그림 6-1과 같은 제목과 표가 나오면 성공이에요. 그림은 알아보기 쉽게 확대한 것이라 실제 글자는 더 작아요. 휴대전화로도 열어 보고, README에 적은 링크도 눌러 보세요.</p><label class="tick"><input type="checkbox" data-c="ch06" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>GitHub에서 바로 고치기</h2><p>오타 하나 때문에 VS Code를 열기 번거로울 때는 브라우저에서 고쳐도 돼요. 가격을 언제 확인했는지 적어 볼게요.</p><ol>
+<li>저장소 화면에서 <code>places.md</code>를 눌러 열어요.</li>
+<li>연필 모양 버튼(<strong>Edit this file</strong>, 이 파일 고치기)을 눌러요.</li>
+<li>제목 아래 빈 줄 다음에 <code>가격은 2027년 1월에 확인했어요.</code>를 넣고, 표와의 사이에 빈 줄을 하나 둬요. 그러면 파일 앞부분이 이렇게 돼요.</li>
+</ol><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre># 점심 가게 목록
+
+가격은 2027년 1월에 확인했어요.
+
+| 가게 | 메뉴 | 가격 | 걸어서 | 전화 |
+|---|---|---|---|---|
+</pre></div><ol start="4">
+<li><strong>Commit changes</strong>(변경 커밋) 버튼을 눌러요.</li>
+<li>메시지 칸에 미리 적힌 글을 지우고 <code>가격을 확인한 달 표시</code>라고 적어요. 어디에 커밋할지 고르는 칸이 있으면 <code>main</code>을 골라요.</li>
+<li>창 안의 <strong>Commit changes</strong>를 한 번 더 눌러 마쳐요.</li>
+</ol><p>방금 한 일도 커밋이지만, 아직 GitHub에만 있고 내 컴퓨터에는 없어요. 정말 없는지 찾아봐요. <code>grep</code>은 파일에서 그 글자가 든 줄을 찾아 보여 주는 명령이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">grep 확인했어요 places.md</span></pre></div><p>아무것도 나오지 않아요. 받은 뒤 다시 찾아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git pull</span><span class="l">grep 확인했어요 places.md</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>Updating 842c113..fa255b0
+Fast-forward
+ places.md | 2 ++
+ 1 file changed, 2 insertions(+)
+$ grep 확인했어요 places.md
+가격은 2027년 1월에 확인했어요.</pre></details><p>웹에서 쓴 줄이 내 파일에 들어왔어요. 기록에도 다른 커밋과 나란히 남아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git log --oneline -4</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>fa255b0 (HEAD -&gt; main, origin/main, origin/HEAD) 가격을 확인한 달 표시
+842c113 추천 가게를 표로 보여 주고 만든 사람 표시
+cb67632 처음 온 사람이 읽을 README로 정리
+68e508d Merge branch &#x27;main&#x27; of https://github.com/YOUR-ID/lunch-map</pre></details><label class="tick"><input type="checkbox" data-c="ch06" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>자주 막히는 곳</h2><p><strong><code>git pull</code>을 했더니 덮어쓴다며 멈춰요.</strong></p><details><summary>실행 결과 비교하기</summary><pre>Updating 842c113..fa255b0
+error: Your local changes to the following files would be overwritten by merge:
+	places.md
+Please commit your changes or stash them before you merge.
+Aborting</pre></details><p>웹에서 고친 파일을 내 컴퓨터에서도 고쳐 둔 채 받으려 해서 그래요. Git이 멈춘 덕분에 내 수정은 그대로 있어요. 내 것을 먼저 커밋한 뒤 다시 <code>git pull</code>을 하세요. 같은 줄을 고쳤다면 충돌이 날 수 있고, 푸는 법은 8장에서 다뤄요.</p><p><strong>페이지 주소에 들어갔더니 404가 나와요.</strong></p><p>404는 페이지를 찾지 못했다는 뜻이에요. 켠 지 얼마 안 됐다면 조금 더 기다려 보세요. 그래도 같으면 주소의 사용자 이름, <strong>Settings → Pages</strong>의 브랜치와 폴더, <code>index.html</code>이 저장소 맨 위에 있는지를 차례로 확인해요. 저장소의 <strong>Actions</strong> 탭에서는 페이지를 만드는 작업이 실패했는지 볼 수 있어요.</p><p><strong>올렸는데 페이지가 예전 모습이에요.</strong></p><p>GitHub에서 <code>index.html</code>을 열어 새 내용이 있는지 보세요. 없으면 <code>git push</code>를 빠뜨린 거예요. 있으면 잠시 뒤 새로 고쳐요.</p><label class="tick"><input type="checkbox" data-c="ch06" data-s="s6">여기까지 했어요</label></section><section id="s7"><h2>연습 문제</h2><ol>
+<li>README 맨 아래에 '문의' 제목과 "질문은 이슈로 남겨 주세요."라는 문장을 더하고 커밋하세요. 이슈는 GitHub의 게시판 같은 기능이에요(11장에서 배워요).</li>
+<li><code>README.md</code>가 바뀐 기록만 모아 보세요.</li>
+</ol><p>다음 장을 책과 같은 상태에서 시작하려면 연습 커밋을 지워 둬요. 연습을 하지 않았다면 건너뛰세요. 지울 때 쓸 <code>git reset --hard</code>는 커밋하지 않은 수정까지 없애니, 상태부터 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span></pre></div><p><code>ahead of 'origin/main' by 1 commit</code>과 <code>working tree clean</code>이 보이면, 아직 올리지 않은 연습 커밋 하나만 있는 거예요. 그때만 아래 명령으로 마지막에 올린 상태로 돌아가요. <code>ahead</code> 줄이 없으면 지울 커밋이 없으니 그대로 두세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reset --hard origin/main</span></pre></div><label class="tick"><input type="checkbox" data-c="ch06" data-s="s7">여기까지 했어요</label></section><div class="pn"><a href="ch05.html">← 5장</a><a href="ch07.html">7장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>

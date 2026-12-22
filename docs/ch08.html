@@ -1,0 +1,74 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8장 실습. 충돌: 같은 줄을 두 사람이 고쳤을 때</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 8장을 따라 하는 명령과 파일"><meta property="og:title" content="8장 실습. 충돌: 같은 줄을 두 사람이 고쳤을 때"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 8장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">충돌 만들기</a><a href="#s2">충돌 읽기</a><a href="#s3">하나를 골라 합치기</a><a href="#s4">둘 다 살려 합치기</a><a href="#s5">자주 막히는 곳</a><a href="#s6">연습 문제</a></nav><article><h1>8장. 충돌: 같은 줄을 두 사람이 고쳤을 때</h1><p class="meta">60~80분 · 7장 다음 · 5장의 두 폴더</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>내 줄과 받아 온 줄을 구별해 읽기</li><li>한쪽을 고르거나 양쪽을 다 살려 합치기</li><li>팀에서 충돌을 덜 만드는 작업 습관</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><div class="id"><label for="gid">내 GitHub 사용자 이름</label><input id="gid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: seoyun-map"><small>적어 두면 명령과 파일 내용의 <code>YOUR-ID</code>가 내 이름으로 바뀌어요. 계정이 아직 없으면 비워 두세요.</small></div><section id="s1"><h2>충돌 만들기</h2><h3>도현이 먼저 가격을 고쳐요</h3><p>도현 폴더로 옮겨 최신 상태를 받아요. 지금 터미널은 <code>lunch-map</code>에 있다고 볼게요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull</span></pre></div><p>이제 도현 폴더의 <code>places.md</code>를 열어요. VS Code 메뉴에서 <strong>File → Open File…</strong>(맥은 <strong>Open…</strong>일 수 있어요)을 누르고, <code>lunch-map-dohyun</code> 폴더 안의 <code>places.md</code>를 고르세요. 두 폴더에 이름이 같은 파일이 있으니, 탭에 마우스를 올려 경로에 <code>lunch-map-dohyun</code>이 있는지 확인하세요.</p><p>세모지붕식당 줄의 <code>9,000원</code>을 <code>10,000원</code>으로 바꾸고 저장해요. 고친 줄은 이렇게 돼요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| 세모지붕식당 | 김치찌개 | 10,000원 | 5분 | 02-0000-0001 |
+</pre></div><p>커밋하고 올려요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;세모지붕식당 가격 10,000원으로 수정&quot;</span><span class="l">git push</span></pre></div><h3>서윤이 같은 줄을 다르게 고쳐요</h3><p>서윤의 <code>lunch-map</code> 폴더로 돌아와요. 충돌을 만들려고 이번만 <code>git pull</code>을 건너뛰어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map</span></pre></div><p>이번에는 <code>lunch-map</code> 폴더의 <code>places.md</code>를 열고, 같은 줄의 가격을 <code>9,500원</code>으로 고쳐 저장하세요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| 세모지붕식당 | 김치찌개 | 9,500원 | 5분 | 02-0000-0001 |
+</pre></div><p>커밋하고 올려 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;세모지붕식당 가격 9,500원으로 수정&quot;</span><span class="l">git push</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>To https://github.com/YOUR-ID/lunch-map.git
+ ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to &#x27;https://github.com/YOUR-ID/lunch-map.git&#x27;</pre></details><p>5장에서 본 거절이에요. GitHub에 내가 받지 않은 커밋이 있다는 뜻이니 먼저 받아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git pull --no-edit</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>From https://github.com/YOUR-ID/lunch-map
+   d023c55..9eb7827  main       -&gt; origin/main
+Auto-merging places.md
+CONFLICT (content): Merge conflict in places.md
+Automatic merge failed; fix conflicts and then commit the result.</pre></details><label class="tick"><input type="checkbox" data-c="ch08" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>충돌 읽기</h2><h3>상태부터 확인해요</h3><p>당황스러울수록 <code>git status</code>를 먼저 쳐요. 고칠 파일과 다음 할 일을 알려 줘요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>You have unmerged paths.
+  (fix conflicts and run &quot;git merge --continue&quot;)
+  (use &quot;git merge --abort&quot; to abort the merge)
+
+Unmerged paths:
+  (use &quot;git add &lt;file&gt;...&quot; to mark resolution)
+	both modified:   places.md
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)</pre></details><h3>표식 세 줄을 읽어요</h3><p>VS Code에서 <code>places.md</code>를 보면 Git이 표식을 넣어 두었어요. 터미널에서는 이렇게 보여요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cat places.md</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>| 가게 | 메뉴 | 가격 | 걸어서 | 전화 |
+|---|---|---|---|---|
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+| 세모지붕식당 | 김치찌개 | 9,500원 | 5분 | 02-0000-0001 |
+=======
+| 세모지붕식당 | 김치찌개 | 10,000원 | 5분 | 02-0000-0001 |
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 9eb7827e08afb9dbe5dac82ee2af887cd18cb1fd
+| 노란문국수 | 비빔국수 | 8,500원 | 7분 | 02-0000-0002 |</pre></details><h3>겁나면 그만둘 수 있어요</h3><p>발표 10분 전에 충돌을 만났다면 병합을 멈추고 나중에 해도 돼요. 아래 명령은 병합을 시작하기 전으로 돌려놓아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git merge --abort</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
+Your branch and &#x27;origin/main&#x27; have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use &quot;git pull&quot; if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean</pre></details><div class="warn"><p><strong>조심하세요</strong></p>
+<p><code>git merge --abort</code>는 충돌을 풀던 내용까지 지워요. 절반쯤 고친 뒤라면 필요한 글을 다른 곳에 복사해 두고 실행하세요.</p></div><label class="tick"><input type="checkbox" data-c="ch08" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>하나를 골라 합치기</h2><h3>다시 병합을 시작해요</h3><p>도현의 커밋은 아까 받아 두었으니, 이번에는 <code>origin/main</code>과 합치기만 해요. <code>origin/main</code>은 마지막으로 받아 온 GitHub의 <code>main</code>이에요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git merge --no-edit origin/main</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>Auto-merging places.md
+CONFLICT (content): Merge conflict in places.md
+Automatic merge failed; fix conflicts and then commit the result.</pre></details><h3>값은 사람에게 물어서 정해요</h3><p>도현이 다른 메뉴 가격을 잘못 옮겼다고 답했어요. 두 사람은 9,500원으로 정했어요. 혼자 실습한다면 이 답을 받은 셈 치고 이어 가세요.</p><h3>VS Code에서 골라요</h3><p>9,500원은 내 쪽이니 <strong>Accept Current Change</strong>(현재 변경 사항 수락)를 누르고 저장하세요. 버튼 없이 풀어도 결과는 같아요. 표식 세 줄과 버릴 줄을 직접 지우고 저장하면 돼요. 둘 다 아닌 새 값을 적어야 할 때는 직접 고치는 편이 빨라요.</p><h3>표식이 남았는지 보고 커밋해요</h3><p>남긴 줄을 6장에서 쓴 <code>grep</code>으로 찾아보고, 표식이 남았는지 검사해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">grep 세모지붕식당 places.md</span><span class="l">git diff --check</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ grep 세모지붕식당 places.md
+| 세모지붕식당 | 김치찌개 | 9,500원 | 5분 | 02-0000-0001 |
+$ git diff --check</pre></details><p><code>git diff --check</code>를 쳐도 아무것도 나오지 않으면 남은 표식이 없는 거예요. 이제 파일을 담아 충돌을 풀었다고 Git에 알려요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add places.md</span><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>All conflicts fixed but you are still merging.
+  (use &quot;git merge --continue&quot; to conclude the merge)</pre></details><p>충돌은 다 풀렸고 병합은 아직 끝나지 않았다는 뜻이에요. 안내대로 해도 되지만, 어떻게 정했는지 남기려고 메시지를 직접 써서 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -m &quot;세모지붕식당 가격은 메뉴판에 적힌 9,500원으로 합침&quot;</span><span class="l">git push</span><span class="l">git log --oneline --graph -4</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   f8c7e88 (HEAD -&gt; main, origin/main, origin/HEAD) 세모지붕식당 가격은 메뉴판에 적힌 9,500원으로 합침
+|\  
+| * 9eb7827 세모지붕식당 가격 10,000원으로 수정
+* | 7894c1c 세모지붕식당 가격 9,500원으로 수정
+|/  </pre></details><label class="tick"><input type="checkbox" data-c="ch08" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>둘 다 살려 합치기</h2><p>이번에는 두 사람이 표 맨 아래에 가게를 하나씩 더해요. 도현부터 시작해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull</span></pre></div><p>도현 폴더의 <code>places.md</code> 맨 아래에 한 줄을 붙이고 저장하세요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| 흰벽우동 | 유부우동 | 8,000원 | 6분 | 02-0000-0008 |
+</pre></div><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;흰벽우동 추가&quot;</span><span class="l">git push</span><span class="l">cd ../lunch-map</span></pre></div><p>이제 서윤 차례예요. 받지 않은 채로 <code>lunch-map</code>의 <code>places.md</code> 맨 아래에 다른 가게를 붙이고 저장해요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| 돌계단덮밥 | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 |
+</pre></div><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;돌계단덮밥 추가&quot;</span><span class="l">git pull --no-edit</span><span class="l">tail -n 7 places.md</span></pre></div><p><code>pull</code>에서 또 <code>CONFLICT</code>가 나요. <code>tail -n 7</code>은 끝에서 일곱 줄을 보여 줘요.</p><details><summary>실행 결과 비교하기</summary><pre>| 물결간판돈가스 | 등심돈가스 | 11,000원 | 8분 | 02-0000-0005 |
+| 파란컵카페 | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 |
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+| 돌계단덮밥 | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 |
+=======
+| 흰벽우동 | 유부우동 | 8,000원 | 6분 | 02-0000-0008 |
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; 2e97e3b692cf1cac6ffff40e24aae209c87dc366</pre></details><p>두 가게 모두 필요하니 표식 세 줄만 없애면 돼요. VS Code에서 <strong>Accept Both Changes</strong>(두 변경 사항 모두 수락)를 누르고 저장하세요. 이 메뉴는 두 내용을 차례로 붙이기만 하니, 앞뒤가 맞는지는 직접 읽어 봐야 해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git diff --check</span><span class="l">tail -n 3 places.md</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>| 파란컵카페 | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 |
+| 돌계단덮밥 | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 |
+| 흰벽우동 | 유부우동 | 8,000원 | 6분 | 02-0000-0008 |</pre></details><p>표식이 없고 두 가게가 한 줄씩 있어요. 커밋하고 올려요. <code>-a</code>가 담기까지 하므로 <code>git add</code>를 따로 치지 않아도 돼요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;돌계단덮밥과 흰벽우동을 모두 살려 합침&quot;</span><span class="l">git push</span><span class="l">git log --oneline --graph -7</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   80218c5 (HEAD -&gt; main, origin/main, origin/HEAD) 돌계단덮밥과 흰벽우동을 모두 살려 합침
+|\  
+| * 2e97e3b 흰벽우동 추가
+* | 23ae346 돌계단덮밥 추가
+|/  
+*   f8c7e88 세모지붕식당 가격은 메뉴판에 적힌 9,500원으로 합침
+|\  
+| * 9eb7827 세모지붕식당 가격 10,000원으로 수정
+* | 7894c1c 세모지붕식당 가격 9,500원으로 수정
+|/  </pre></details><p>도현 폴더도 받아서 맞춰 두고 돌아와요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull</span><span class="l">cd ../lunch-map</span></pre></div><label class="tick"><input type="checkbox" data-c="ch08" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>자주 막히는 곳</h2><p><strong>풀지 않고 커밋했어요.</strong> 표식을 고친 뒤 <code>git add</code>를 하지 않으면 커밋이 멈춰요.</p><details><summary>실행 결과 비교하기</summary><pre>$ git commit -m &quot;가격 합치기&quot;
+U	places.md
+error: Committing is not possible because you have unmerged files.
+hint: Fix them up in the work tree, and then use &#x27;git add/rm &lt;file&gt;&#x27;
+hint: as appropriate to mark resolution and make a commit.
+fatal: Exiting because of an unresolved conflict.</pre></details><p><code>U</code> 옆에 나온 파일을 열어 표식을 정리하고, <code>git add</code> 뒤에 다시 커밋하세요.</p><p><strong>병합 중에 브랜치를 옮기려 했어요.</strong></p><details><summary>실행 결과 비교하기</summary><pre>$ git switch a
+fatal: cannot switch branch while merging
+Consider &quot;git merge --quit&quot; or &quot;git worktree add&quot;.</pre></details><p>충돌을 끝까지 풀거나 <code>git merge --abort</code>로 그만둔 뒤 옮기세요. 안내에 나온 <code>--quit</code>는 충돌한 파일을 그대로 남기니 쓰지 않아요.</p><p><strong>표식을 남긴 채 담았어요.</strong> Git은 이것을 막지 않아서, 그대로 올리면 페이지에 <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>가 보여요. 담은 뒤에는 <code>--staged</code>를 붙여 검사해요.</p><details><summary>실행 결과 비교하기</summary><pre>$ git add places.md
+$ git diff --staged --check
+places.md:11: leftover conflict marker
+places.md:13: leftover conflict marker
+places.md:15: leftover conflict marker</pre></details><p>파일 이름 뒤 숫자가 줄 번호예요. 그 줄을 지우고 저장한 다음 다시 담으세요.</p><label class="tick"><input type="checkbox" data-c="ch08" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>연습 문제</h2><p>두 문제 모두 충돌이 난 상태에서 풀어요. 먼저 <code>lunch-map</code>에서 브랜치 <code>a</code>를 만드세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch -c a</span></pre></div><p><code>places.md</code>의 돈가스 가격을 <code>12,000원</code>으로 고쳐 저장한 뒤 이어서 치세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;돈가스 12,000원&quot;</span><span class="l">git switch main</span></pre></div><p><code>main</code>에서는 같은 가격을 <code>11,500원</code>으로 고쳐 저장하고 커밋한 뒤 병합해요. 이 커밋들은 올리지 않아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;돈가스 11,500원&quot;</span><span class="l">git merge a</span></pre></div><ol>
+<li>병합을 그만두고 깨끗한 상태인지 확인하세요.</li>
+<li><code>git merge a</code>를 다시 쳐서 충돌을 낸 뒤, 버튼 없이 상대 쪽 파일을 통째로 고르고 병합을 끝내세요.</li>
+</ol><p>연습이 끝나면 <code>main</code>을 GitHub와 같은 상태로 돌려놓아야 9장이 책과 맞아요. <code>git reset --hard</code>는 저장만 하고 커밋하지 않은 변경을 지우니, 상태부터 봐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span></pre></div><p>고친 파일이 없으면 이어서 치세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git reset --hard origin/main</span><span class="l">git branch -D a</span></pre></div><label class="tick"><input type="checkbox" data-c="ch08" data-s="s6">여기까지 했어요</label></section><div class="pn"><a href="ch07.html">← 7장</a><a href="ch09.html">9장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>

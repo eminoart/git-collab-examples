@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13장 실습. 자동 검사: GitHub Actions에게 확인 맡기기</title><meta name="description" content="「비전공자를 위한 Git·GitHub와 협업」 13장을 따라 하는 명령과 파일"><meta property="og:title" content="13장 실습. 자동 검사: GitHub Actions에게 확인 맡기기"><meta property="og:description" content="「비전공자를 위한 Git·GitHub와 협업」 13장을 따라 하는 명령과 파일"><meta property="og:image" content="https://eminoart.github.io/git-collab-examples/img/cover.jpg">
+<link rel="stylesheet" href="style.css"></head><body><header><div class="w"><a href="index.html">Git·GitHub 실습 페이지</a><nav><a href="index.html#list">장 목록</a><a href="https://github.com/eminoart/git-collab-examples">예제 파일</a></nav></div></header><main class="w ch"><nav class="toc" aria-label="이 장의 순서"><a href="#s1">검사 파일 넣기</a><a href="#s2">GitHub가 대신 돌리게 하기</a><a href="#s3">통과해야 합칠 수 있게 하기</a><a href="#s4">빨간 표시를 만나 고치기</a><a href="#s5">자주 막히는 곳</a><a href="#s6">연습 문제</a></nav><article><h1>13장. 자동 검사: GitHub Actions에게 확인 맡기기</h1><p class="meta">50~70분 · 12장 다음 · GitHub 계정, Python(선택)</p><div class="lead"><b>이 장에서 얻을 것</b><ul><li>PR마다 가게 표와 링크를 살피는 자동 검사</li><li>실패 로그에서 고칠 파일과 줄 찾기</li><li>검사를 통과해야만 합쳐지는 저장소</li></ul><p>앞 장까지 만든 폴더에서 이어서 해요. 커밋 번호와 날짜는 책과 달라도 괜찮아요.</p></div><div class="id"><label for="gid">내 GitHub 사용자 이름</label><input id="gid" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: seoyun-map"><small>적어 두면 명령과 파일 내용의 <code>YOUR-ID</code>가 내 이름으로 바뀌어요. 계정이 아직 없으면 비워 두세요.</small></div><section id="s1"><h2>검사 파일 넣기</h2><p><code>lunch-map</code> 폴더의 <code>main</code>에서 브랜치를 만들어요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch -c add-check</span></pre></div><p><code>lunch-map</code> 폴더에 <code>check_places.py</code>를 넣어요. 0장에서 받은 예제 묶음이 있으면 <code>Downloads</code>의 <code>git-collab-examples</code> 폴더에서 이 파일을 찾아 복사하세요. 없으면 VS Code에서 새 파일을 만들어 아래 내용을 모두 붙여 넣고 저장해요. 앞쪽 빈칸에도 뜻이 있으니 줄을 맞추려고 고치지 마세요.</p><p>코드가 길지만 읽지 않고 통째로 넣어도 돼요. 알아 둘 것은 코드 뒤에 적었어요.</p><div class="b f"><div><span>check_places.py</span><button type="button">복사</button></div><pre>&quot;&quot;&quot;점심 지도 파일을 검사한다. 사용: python3 check_places.py&quot;&quot;&quot;
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+PRICE = re.compile(r&quot;\d{1,3}(,\d{3})*원&quot;)
+LINK = re.compile(r&#x27;(?:href|src)=&quot;([^&quot;]*)&quot;&#x27;)
+SECRET = re.compile(
+    r&quot;ghp_\w{30,}|github_pat_\w{30,}|AKIA[0-9A-Z]{16}&quot;
+    r&quot;|(?:KEY|TOKEN|SECRET|PASSWORD)\s*=\s*[\w-]{12,}&quot;
+)
+errors = []
+
+
+def report(path, number, message):
+    errors.append(f&quot;{path}:{number}: {message}&quot;)
+
+
+def read_lines(path):
+    text = Path(path).read_text(encoding=&quot;utf-8&quot;, errors=&quot;ignore&quot;)
+    return enumerate(text.splitlines(), start=1)
+
+
+def check_table(path):
+    &quot;&quot;&quot;표의 빈 칸과 가격 모양을 보고, 가게 수를 돌려준다.&quot;&quot;&quot;
+    header, count = None, 0
+    for number, line in read_lines(path):
+        if not line.startswith(&quot;|&quot;) or set(line) &lt;= set(&quot;|-: &quot;):
+            continue
+        cells = [c.strip() for c in line.strip()[1:-1].split(&quot;|&quot;)]
+        if header is None:
+            header = cells
+            continue
+        count += 1
+        if len(cells) != len(header):
+            report(path, number, &quot;칸 수가 제목 줄과 달라요&quot;)
+        for name, cell in zip(header, cells):
+            if not cell:
+                report(path, number, f&quot;&#x27;{name}&#x27; 칸이 비었어요&quot;)
+            elif name == &quot;가격&quot; and not PRICE.fullmatch(cell):
+                report(path, number, f&quot;가격 모양이 달라요: {cell}&quot;)
+    return count
+
+
+def check_links(path):
+    &quot;&quot;&quot;저장소 안을 가리키는 링크의 파일이 있는지 본다.&quot;&quot;&quot;
+    for number, line in read_lines(path):
+        for link in LINK.findall(line):
+            if re.match(r&quot;[a-z]+:|#|//&quot;, link):
+                continue
+            if not Path(link.split(&quot;#&quot;)[0]).exists():
+                report(path, number, f&quot;없는 파일을 가리켜요: {link}&quot;)
+
+
+def check_secrets():
+    &quot;&quot;&quot;Git이 기록하는 파일에서 비밀값처럼 생긴 글자를 찾는다.&quot;&quot;&quot;
+    listed = subprocess.run(
+        [&quot;git&quot;, &quot;ls-files&quot;, &quot;-z&quot;], capture_output=True, check=True
+    ).stdout.decode(&quot;utf-8&quot;)
+    for path in filter(None, listed.split(&quot;\0&quot;)):
+        if not Path(path).exists():
+            continue  # 방금 지운 파일
+        for number, line in read_lines(path):
+            if SECRET.search(line):
+                report(path, number, &quot;비밀값처럼 보여요&quot;)
+
+
+count = check_table(&quot;places.md&quot;)
+check_links(&quot;index.html&quot;)
+check_secrets()
+if count == 0:
+    report(&quot;places.md&quot;, 1, &quot;가게 표를 찾지 못했어요&quot;)
+if errors:
+    print(&quot;\n&quot;.join(errors))
+    print(f&quot;고칠 곳이 {len(errors)}개 있어요.&quot;)
+    sys.exit(1)
+print(f&quot;문제없어요. 가게 {count}곳을 확인했어요.&quot;)
+</pre></div><h3>내 컴퓨터에서 먼저 돌려 봐요</h3><p>Python이 있으면 <code>lunch-map</code> 폴더에서 실행하세요. Windows에서 <code>python3</code>이 안 되면 <code>python check_places.py</code>로 바꿔 쳐요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">python3 check_places.py</span><span class="l">echo $?</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ python3 check_places.py
+문제없어요. 가게 8곳을 확인했어요.
+$ echo $?
+0</pre></details><p><code>echo $?</code>는 앞 명령이 어떻게 끝났는지를 숫자로 보여 줘요. 이 숫자를 <strong>종료 코드</strong>(exit code)라고 해요. 0은 성공, 다른 숫자는 실패예요. GitHub는 이 숫자를 보고 초록이나 빨강을 정해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add check_places.py</span><span class="l">git commit -m &quot;가게 표와 링크를 검사하는 스크립트 추가&quot;</span></pre></div><label class="tick"><input type="checkbox" data-c="ch13" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>GitHub가 대신 돌리게 하기</h2><p>GitHub Actions는 저장소에 일이 생길 때 정해 둔 명령을 GitHub의 컴퓨터에서 돌려 주는 기능이에요. 그 순서를 적은 파일을 <strong>워크플로</strong>(workflow)라고 불러요. 공개 저장소에서 기본 컴퓨터로 돌리면 무료예요.</p><p>워크플로는 정해진 폴더에 있어야 해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">mkdir .github/workflows</span></pre></div><p>VS Code에서 <code>.github/workflows</code> 안에 <code>check.yml</code>을 만들고 아래 내용을 붙여 넣어 저장하세요. 이 형식은 앞쪽 빈칸의 수로 묶음을 나타내요. <code>Tab</code> 키를 쓰지 말고 그대로 두세요.</p><div class="b f"><div><span>.github/workflows/check.yml</span><button type="button">복사</button></div><pre>name: 점심 지도 검사
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: &quot;3.13&quot;
+      - run: python check_places.py
+</pre></div><p>커밋하고 올려요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add .github/workflows</span><span class="l">git commit -m &quot;풀 리퀘스트마다 검사하도록 설정&quot;</span><span class="l">git push -u origin add-check</span></pre></div><p>GitHub에서 PR을 열어요. 제목은 <code>자동 검사 추가</code>예요. 12장에서 넣은 양식이 설명 칸에 채워져 있을 거예요. 닫을 이슈가 없으니 <code>Closes #</code> 줄은 지우세요.</p><p>PR 아래쪽 병합 버튼 근처에 검사 이름이 나오고, 잠시 돌다가 초록 표시로 바뀌어요. 초록이 된 것을 확인하고, 팀이라면 승인도 받은 뒤에 합치세요. 그다음 GitHub에서 브랜치를 지우고 내 컴퓨터도 정리해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d add-check</span></pre></div><label class="tick"><input type="checkbox" data-c="ch13" data-s="s2">여기까지 했어요</label></section><section id="s3"><h2>통과해야 합칠 수 있게 하기</h2><p>지금은 빨간 표시가 나도 병합할 수 있어요. 12장에서 만든 규칙에 이 검사를 더해요. GitHub는 지난 7일 안에 이 저장소에서 성공한 검사만 필수로 고르게 해 줘요. 그래서 앞에서 검사를 먼저 한 번 돌렸어요.</p><ol>
+<li>12장처럼 <strong>Settings → Rulesets</strong>로 가서 <code>main 지키기</code>를 열어요.</li>
+<li><strong>Require status checks to pass before merging</strong>(병합 전에 상태 검사 통과 필수)을 켜요.</li>
+<li>검사를 더하는 칸에서 <code>check</code>를 찾아 골라요. 워크플로 파일의 <code>jobs</code> 아래에 적은 이름이에요.</li>
+<li>함께 보이는 <strong>Require branches to be up to date before merging</strong>은 꺼 두세요. 켜면 다른 PR이 합쳐질 때마다 내 브랜치에 <code>main</code>을 다시 합쳐야 해요.</li>
+<li>저장해요.</li>
+</ol><p>혼자 하는 독자도 똑같이 켜세요. 승인해 줄 사람이 없어도 빠진 칸은 검사에서 걸려요.</p><label class="tick"><input type="checkbox" data-c="ch13" data-s="s3">여기까지 했어요</label></section><section id="s4"><h2>빨간 표시를 만나 고치기</h2><h3>도현이 덜 채운 표를 올려요</h3><p>이제 11장에서 열어 둔 이슈 #5, 쉬는 날 칸을 더할 차례예요. 담당은 도현이니 도현 폴더로 가요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ../lunch-map-dohyun</span><span class="l">git pull --prune</span><span class="l">git switch -c issue-5-holiday</span></pre></div><p>VS Code에서 <strong>File → Open File…</strong>(맥은 <strong>File → Open…</strong>)을 눌러 <code>lunch-map-dohyun</code> 폴더의 <code>places.md</code>를 여세요. 탭에 마우스를 올려 경로를 확인하고, 전체를 아래 내용으로 바꿔 저장해요. 틀린 곳이 두 군데 있으니 고치지 말고 그대로 두세요.</p><div class="b f"><div><span>places.md</span><button type="button">복사</button></div><pre># 점심 가게 목록
+
+가격은 2027년 1월에 확인했어요.
+
+| 가게 | 메뉴 | 가격 | 걸어서 | 전화 | 쉬는 날 |
+|---|---|---|---|---|---|
+| [세모지붕식당](https://example.com/1) | 김치찌개 | 9,500원 | 5분 | 02-0000-0001 | 일요일 |
+| [노란문국수](https://example.com/2) | 비빔국수 | 9,000원 | 7분 | 02-0000-0002 | 월요일 |
+| [네모창분식](https://example.com/3) | 떡볶이 | 6,000원 | 4분 | 02-0000-0003 | 일요일 |
+| [초록의자김밥](https://example.com/4) | 참치김밥 | 5,000원 | 3분 | 02-0000-0004 | 토, 일요일 |
+| [물결간판돈가스](https://example.com/5) | 등심돈가스 | 11,000원 | 8분 | 02-0000-0005 | 월요일 |
+| [파란컵카페](https://example.com/6) | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 |  |
+| [돌계단덮밥](https://example.com/7) | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 | 일요일 |
+| [흰벽우동](https://example.com/8) | 유부우동 | 8,000원 | 6분 | 02-0000-0008 |
+</pre></div><p>저장했으면 커밋하고 올려요. 이슈 번호가 책과 다르면 <code>#5</code> 자리에 자기 번호를 쓰세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;가게마다 쉬는 날 칸 추가&quot; -m &quot;Closes #5&quot;</span><span class="l">git push -u origin issue-5-holiday</span></pre></div><p>GitHub에서 PR을 열고 제목은 <code>가게마다 쉬는 날 칸 추가</code>로 적으세요. 양식의 관련 이슈 줄은 <code>Closes #5</code>로 채워요. PR을 만들면 이번에는 빨간 표시가 나와요. 필수 검사로 걸었으니 병합도 막혀요.</p><h3>실패 로그를 읽어요</h3><ol>
+<li>PR 아래쪽에서 빨간 검사 이름을 눌러요. 위쪽 <strong>Actions</strong> 탭에서 가장 최근 실행을 열어도 돼요.</li>
+<li>단계 목록에서 빨간 표시가 붙은 단계를 펼쳐요. 이번에는 <code>python check_places.py</code>를 돌린 단계예요. 앞 단계가 초록이면 준비는 잘된 거예요.</li>
+<li>그 안에서 <code>파일:줄: 이유</code> 모양의 줄을 찾아요.</li>
+</ol><p>찾을 줄은 내 컴퓨터에서 돌려도 똑같이 나와요. Python이 있으면 도현 폴더에서 확인해 보세요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">python3 check_places.py</span><span class="l">echo $?</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ python3 check_places.py
+places.md:12: &#x27;쉬는 날&#x27; 칸이 비었어요
+places.md:14: 칸 수가 제목 줄과 달라요
+고칠 곳이 2개 있어요.
+$ echo $?
+1</pre></details><h3>모르는 값은 모른다고 적어요</h3><p>검사를 통과하려고 '일요일'이라고 채우면 초록으로 바뀌기는 하지만, 틀린 정보가 표에 들어가요. 도현은 아직 확인하지 못한 두 가게에 <code>확인 중</code>이라고 적었어요. 12번째와 14번째 줄만 고치고 저장하세요.</p><div class="b f"><div><span>places.md 가운데 이 부분</span><button type="button">복사</button></div><pre>| [파란컵카페](https://example.com/6) | 샌드위치 | 7,000원 | 6분 | 02-0000-0006 | 확인 중 |
+| [돌계단덮밥](https://example.com/7) | 제육덮밥 | 9,500원 | 9분 | 02-0000-0007 | 일요일 |
+| [흰벽우동](https://example.com/8) | 유부우동 | 8,000원 | 6분 | 02-0000-0008 | 확인 중 |
+</pre></div><p>Python이 있으면 올리기 전에 <code>python3 check_places.py</code>를 한 번 더 돌려요. 그다음 같은 브랜치에 커밋하고 올려요. PR을 새로 열 필요는 없어요. 커밋이 더해지면 검사도 저절로 다시 돌아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git commit -a -m &quot;모르는 쉬는 날은 &#x27;확인 중&#x27;으로 적음&quot;</span><span class="l">git push</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[issue-5-holiday 9644c86] 모르는 쉬는 날은 &#x27;확인 중&#x27;으로 적음
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+$ git push
+To https://github.com/YOUR-ID/lunch-map.git
+   5d5fa0a..9644c86  issue-5-holiday -&gt; issue-5-holiday</pre></details><p>커밋 번호는 책과 달라요. PR이 초록으로 바뀌면 합치고 브랜치를 지우세요. 그다음 도현 폴더를 정리하고, <code>lunch-map</code> 폴더로 돌아와 최신 <code>main</code>을 받아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d issue-5-holiday</span><span class="l">cd ../lunch-map</span><span class="l">git pull --prune</span><span class="l">git log --oneline --graph -7</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   06d447e (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #10 from YOUR-ID/issue-5-holiday
+|\  
+| * 9644c86 모르는 쉬는 날은 &#x27;확인 중&#x27;으로 적음
+| * 5d5fa0a 가게마다 쉬는 날 칸 추가
+|/  
+*   0acdd94 Merge pull request #9 from YOUR-ID/add-check
+|\  
+| * 60b79dc 풀 리퀘스트마다 검사하도록 설정
+| * 6921c55 가게 표와 링크를 검사하는 스크립트 추가
+|/  
+*   f7610a2 Merge pull request #8 from YOUR-ID/add-team-rules</pre></details><label class="tick"><input type="checkbox" data-c="ch13" data-s="s4">여기까지 했어요</label></section><section id="s5"><h2>자주 막히는 곳</h2><p><strong>파일을 열 수 없다고 나와요.</strong> 다른 폴더에서 실행하면 나와요. 아래는 <code>docs</code> 폴더 안에서 실행한 경우예요. <code>cd ..</code>로 <code>lunch-map</code>까지 올라오세요.</p><details><summary>실행 결과 비교하기</summary><pre>$ python3 check_places.py
+python3: can&#x27;t open file &#x27;/Users/seoyun/lunch-map/docs/check_places.py&#x27;: [Errno 2] No such file or directory</pre></details><p><strong>가격 모양이 다르다고 나와요.</strong> 아래는 쉼표와 '원'이 빠진 경우예요. <code>7,000원</code>으로 고치세요.</p><details><summary>실행 결과 비교하기</summary><pre>$ python3 check_places.py
+places.md:12: 가격 모양이 달라요: 7000
+고칠 곳이 1개 있어요.</pre></details><p><strong>PR에 검사가 아예 나오지 않아요.</strong> <code>git ls-files .github/workflows</code>로 <code>check.yml</code>이 있는지 보세요.</p><p><strong>필수 검사 목록에 <code>check</code>가 없어요.</strong> 지난 7일 안에 성공한 기록이 없는 거예요. PR에서 초록을 한 번 본 뒤 다시 찾으세요.</p><label class="tick"><input type="checkbox" data-c="ch13" data-s="s5">여기까지 했어요</label></section><section id="s6"><h2>연습 문제</h2><p>Python이 없는 독자는 결과를 예상한 뒤 답을 보세요. 셋 다 커밋하지 않아요.</p><ol>
+<li><code>index.html</code>의 <code>style.css</code>를 <code>styel.css</code>로 바꿔 저장하고 검사하면 무엇이 나올까요?</li>
+<li><code>README.md</code> 끝에 <code>MAP_API_KEY=practice-not-a-real-key</code>를 한 줄 넣고 검사해 보세요. 값은 가짜예요.</li>
+<li>다음 가운데 자동 검사에 맡기기 어려운 것은 무엇인가요? 표에 빈칸이 있는지, 소개 문장이 친절한지, 가격이 메뉴판과 같은지.</li>
+</ol><p>다 풀었으면: 본 뒤에는 <code>git restore index.html</code>로 되돌리세요.</p><p>다 풀었으면: <code>git restore README.md</code>로 꼭 되돌리세요.</p><label class="tick"><input type="checkbox" data-c="ch13" data-s="s6">여기까지 했어요</label></section><div class="pn"><a href="ch12.html">← 12장</a><a href="ch14.html">14장 →</a></div></article></main><footer><div class="w">「비전공자를 위한 Git·GitHub와 협업」(이민호·이진범)의 실습 페이지예요. 책에 나오는 인물과 가게, 전화번호는 모두 지어낸 것이에요. 진행 표시와 사용자 이름은 이 브라우저에만 저장돼요.</div></footer><script src="site.js"></script></body></html>
