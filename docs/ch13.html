@@ -136,7 +136,7 @@ $ echo $?
  1 file changed, 2 insertions(+), 2 deletions(-)
 $ git push
 To https://github.com/YOUR-ID/lunch-map.git
-   5d5fa0a..9644c86  issue-5-holiday -&gt; issue-5-holiday</pre></details><p>커밋 번호는 책과 달라요. PR이 초록으로 바뀌면 합치고 브랜치를 지우세요. 그다음 도현 폴더를 정리하고, <code>lunch-map</code> 폴더로 돌아와 최신 <code>main</code>을 받아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d issue-5-holiday</span><span class="l">cd ../lunch-map</span><span class="l">git pull --prune</span><span class="l">git log --oneline --graph -7</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   06d447e (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #10 from YOUR-ID/issue-5-holiday
+   5d5fa0a..9644c86  issue-5-holiday -&gt; issue-5-holiday</pre></details><p>PR이 초록으로 바뀌면 합치고 브랜치를 지우세요. 그다음 도현 폴더를 정리하고, <code>lunch-map</code> 폴더로 돌아와 최신 <code>main</code>을 받아요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git pull --prune</span><span class="l">git branch -d issue-5-holiday</span><span class="l">cd ../lunch-map</span><span class="l">git pull --prune</span><span class="l">git log --oneline --graph -7</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>*   06d447e (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #10 from YOUR-ID/issue-5-holiday
 |\  
 | * 9644c86 모르는 쉬는 날은 &#x27;확인 중&#x27;으로 적음
 | * 5d5fa0a 가게마다 쉬는 날 칸 추가
