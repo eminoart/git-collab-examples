@@ -20,7 +20,7 @@ README.md</pre></details><h3>지난 커밋에 남은 값 꺼내 보기</h3><p>�
 ac6fc37 (HEAD -&gt; main) .env를 저장소에서 뺌
 a97d2f1 연습 파일 추가
 $ git show HEAD~1:.env
-MAP_API_KEY=example-not-a-real-key</pre></details><p>값이 그대로 나와요. 커밋은 저장 시점이라, 나중에 파일을 빼도 앞서 한 커밋에는 그대로 들어 있어요. 이 저장소를 올렸다면 받은 사람은 누구나 같은 명령으로 값을 볼 수 있어요.</p><label class="tick"><input type="checkbox" data-c="ch04" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>진짜 키를 올렸을 때의 순서</h2><ol>
+MAP_API_KEY=example-not-a-real-key</pre></details><p>값이 그대로 나와요. 커밋에는 그때의 파일 내용이 남아요. 나중에 파일을 빼도 앞서 한 커밋은 바뀌지 않아요. 이 저장소를 올렸다면 받은 사람은 누구나 같은 명령으로 값을 볼 수 있어요.</p><label class="tick"><input type="checkbox" data-c="ch04" data-s="s1">여기까지 했어요</label></section><section id="s2"><h2>진짜 키를 올렸을 때의 순서</h2><ol>
 <li>키를 발급한 서비스에 들어가 그 키를 폐기해요. 이제 누가 가져가도 쓸 수 없어요.</li>
 <li>새 키를 받아 내 컴퓨터의 <code>.env</code>에 적어요.</li>
 <li>팀에 알려요. 같은 키를 쓰던 사람이 새 값을 받아야 해요.</li>
@@ -34,7 +34,7 @@ MAP_API_KEY=example-not-a-real-key</pre></details><p>값이 그대로 나와요.
 # 컴퓨터가 만드는 파일
 .DS_Store
 Thumbs.db
-</pre></div><p>여러분 폴더에는 이 파일이 없어도 돼요. 이 파일은 팀 전체에 필요하니 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add .gitignore</span><span class="l">git commit -m &quot;비밀 정보와 개인정보 파일은 제외&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[main 2959e7f] 비밀 정보와 개인정보 파일은 제외
+</pre></div><p><code>.gitignore</code>는 팀원 모두에게 필요하니 커밋해요.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git add .gitignore</span><span class="l">git commit -m &quot;비밀 정보와 개인정보 파일은 제외&quot;</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>[main 2959e7f] 비밀 정보와 개인정보 파일은 제외
  1 file changed, 9 insertions(+)
  create mode 100644 .gitignore</pre></details><h3>.env를 만들어도 보이지 않는지 확인하기</h3><p>이제 <code>lunch-map</code>에 <code>.env</code>를 새로 만들고 연습용 값을 넣어 저장하세요. 점심 지도는 아직 키를 쓰지 않아요. 나중에 지도 서비스를 붙일 때를 위한 연습이에요.</p><div class="b f"><div><span>.env</span><button type="button">복사</button></div><pre>MAP_API_KEY=example-not-a-real-key
 </pre></div><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git status</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>On branch main
