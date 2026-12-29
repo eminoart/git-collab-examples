@@ -1,4 +1,4 @@
-# 「비전공자를 위한 Git·GitHub와 협업」 예제 묶음
+# 「AI 시대에 처음 배우는 깃&깃허브」 예제 묶음
 
 **실습 페이지: https://eminoart.github.io/git-collab-examples/**
 장마다 칠 명령과 만들 파일을 복사하며 따라 할 수 있어요.
