@@ -1,5 +1,5 @@
 #!/bin/bash
-# 실습 준비가 끝났는지 확인해요. 실행: bash check-env.sh
+# 실습 준비가 끝났는지 확인합니다. 실행: bash check-env.sh
 bad=0
 
 check() {                       # check 이름 값 고치는-명령
@@ -15,7 +15,7 @@ check() {                       # check 이름 값 고치는-명령
 version=$(git --version 2>/dev/null | awk '{print $3}')
 check "Git 버전" "$version" "Git을 설치하고 터미널을 새로 열기"
 
-# git switch와 첫 브랜치 설정을 모두 쓰려면 2.28 이상이 필요해요
+# git switch와 첫 브랜치 설정을 모두 쓰려면 2.28 이상이 필요합니다
 major=$(echo "$version" | cut -d. -f1)
 minor=$(echo "$version" | cut -d. -f2)
 if [ -n "$version" ] && [ $((major * 100 + minor)) -lt 228 ]; then

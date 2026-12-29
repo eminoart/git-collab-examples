@@ -1,8 +1,8 @@
 #!/bin/bash
-# 문제 상황을 일부러 만드는 연습 도구예요. 진짜 저장소는 건드리지 않아요.
+# 문제 상황을 일부러 만드는 연습 도구입니다. 진짜 저장소는 건드리지 않습니다.
 #   사용: bash make-trouble.sh 상황이름
 #   결과: 지금 폴더 아래 git-practice/상황이름
-# 같은 이름으로 다시 실행하면 그 연습 폴더를 지우고 새로 만들어요.
+# 같은 이름으로 다시 실행하면 그 연습 폴더를 지우고 새로 만듭니다.
 set -e
 name=${1:-}
 names="main-commit wrong-branch lost-commit lost-branch push-rejected
