@@ -71,11 +71,11 @@ Date:   Thu Jan 7 14:48:00 2027 +0900
 </pre></div><h3>브랜치 이동이 막히는 경우</h3><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch team-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>error: Your local changes to the following files would be overwritten by checkout:
 	README.md
 Please commit your changes or stash them before you switch branches.
-Aborting</pre></details><h3>임시 보관과 되살리기</h3><p><strong><code>git stash</code></strong>는 커밋하지 않은 수정을 따로 보관하고, 폴더를 마지막 커밋 상태로 돌려놓습니다.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git stash</span><span class="l">git status --short</span><span class="l">git switch team-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ git stash
+Aborting</pre></details><h3>임시 보관과 되살리기</h3><p><strong><code>git stash</code></strong>(스태시)는 커밋하지 않은 수정을 따로 보관하고, 폴더를 마지막 커밋 상태로 돌려놓습니다.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git stash</span><span class="l">git status --short</span><span class="l">git switch team-notice</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>$ git stash
 Saved working directory and index state WIP on main: d023c55 Merge branch &#x27;table-style&#x27;
 $ git status --short
 $ git switch team-notice
-Switched to branch &#x27;team-notice&#x27;</pre></details><p><code>git status --short</code>가 아무것도 보여 주지 않으니 고친 파일이 없는 상태입니다. 그래서 이번에는 옮겨졌습니다. 볼일을 마쳤다고 치고 돌아와서 <code>git stash pop</code>으로 꺼냅니다.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git stash pop</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>Changes not staged for commit:
+Switched to branch &#x27;team-notice&#x27;</pre></details><p><code>git status --short</code>가 아무것도 보여 주지 않으니 고친 파일이 없는 상태입니다. 그래서 이번에는 옮겨졌습니다. 볼일을 마쳤다고 치고 돌아와서 <code>git stash pop</code>으로 꺼냅니다. 꺼내다 충돌이 나도 치워 둔 수정은 지워지지 않습니다.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">git switch main</span><span class="l">git stash pop</span></pre></div><details><summary>실행 결과 비교하기</summary><pre>Changes not staged for commit:
   (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
   (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
 	modified:   README.md

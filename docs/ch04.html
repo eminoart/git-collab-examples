@@ -22,7 +22,7 @@ a97d2f1 연습 파일 추가
 $ git show HEAD~1:.env
 MAP_API_KEY=example-not-a-real-key</pre></details><p>값이 그대로 나옵니다. 커밋에는 그때의 파일 내용이 남습니다. 나중에 파일을 빼도 앞서 한 커밋은 바뀌지 않습니다. 이 저장소를 올렸다면 받은 사람은 누구나 같은 명령으로 값을 볼 수 있습니다.</p><label class="tick"><input type="checkbox" data-c="ch04" data-s="s1">여기까지 했습니다</label></section><section id="s2"><h2>3. 진짜 키를 올렸을 때의 순서</h2><ol>
 <li>키를 발급한 서비스에 들어가 그 키를 폐기합니다. 이제 누가 가져가도 쓸 수 없습니다.</li>
-<li>새 키를 받아 내 컴퓨터의 <code>.env</code>에 적습니다.</li>
+<li>새 키를 받아 내 컴퓨터의 <code>.env</code>에 적습니다. 4번을 마치기 전에는 커밋하지 않습니다.</li>
 <li>팀에 알립니다. 같은 키를 쓰던 사람이 새 값을 받아야 합니다.</li>
 <li>방금 한 것처럼 <code>git rm --cached</code>로 파일을 빼고 <code>.gitignore</code>에 적습니다.</li>
 </ol><p>혼자 하지 말고 개발자와 같이 합니다.</p><label class="tick"><input type="checkbox" data-c="ch04" data-s="s2">여기까지 했습니다</label></section><section id="s3"><h2>4. 점심 지도의 제외 목록 만들기</h2><p><strong>File → Open Folder</strong>로 <code>lunch-map</code>을 다시 열고 터미널도 새로 엽니다. 아래 명령으로 <code>lunch-map</code>에 있는지 확인합니다. 이미 그 폴더에 있어도 그대로 치면 됩니다.</p><div class="b c"><div><span>터미널</span><button type="button">복사</button></div><pre><span class="l">cd ~/lunch-map</span><span class="l">pwd</span></pre></div><h3>제외 목록을 커밋하기</h3><p><code>lunch-map</code>에 <code>.gitignore</code>를 새로 만들고 아래 내용을 붙여 넣어 저장합니다.</p><div class="b f"><div><span>.gitignore</span><button type="button">복사</button></div><pre># 비밀 정보
